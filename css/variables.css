@@ -1,0 +1,48 @@
+/* ============================================================
+   DESIGN TOKENS & GRADIENTS (Theme Variables)
+   ============================================================ */
+:root {
+     --bg: #0A0D12;
+     --bg-elevated: #0F131B;
+     --bg-elevated-rgb: 15, 19, 27;
+     --surface: #141924;
+     --surface-2: #1B2130;
+     --border: #232B3B;
+     --text: #E7ECF2;
+     --text-dim: #8D97A8;
+     --text-faint: #5B6577;
+     --accent: #6C8CFF;
+     --accent-rgb: 108, 140, 255;
+     --accent-2: #FF8A5B;
+     --accent-2-rgb: 255, 138, 91;
+     --mint: #5EEAD4;
+     --shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
+     --radius: 16px;
+
+     /* Gradient Backgrounds */
+     --bg-gradient: radial-gradient(circle at 15% 20%, rgba(108, 140, 255, 0.08) 0%, transparent 40%),
+          radial-gradient(circle at 85% 80%, rgba(255, 138, 91, 0.06) 0%, transparent 40%);
+     --section-gradient: linear-gradient(180deg, var(--bg) 0%, var(--bg-elevated) 100%);
+}
+
+html[data-theme="light"] {
+     --bg: #F5F6FA;
+     --bg-elevated: #FFFFFF;
+     --bg-elevated-rgb: 255, 255, 255;
+     --surface: #FFFFFF;
+     --surface-2: #EEF0F6;
+     --border: #E1E4EC;
+     --text: #171B24;
+     --text-dim: #565F71;
+     --text-faint: #8991A3;
+     --accent: #4A63E0;
+     --accent-rgb: 74, 99, 224;
+     --accent-2: #E8672E;
+     --accent-2-rgb: 232, 103, 46;
+     --mint: #0F9B8E;
+     --shadow: 0 20px 50px -25px rgba(20, 25, 40, 0.15);
+
+     --bg-gradient: radial-gradient(circle at 15% 20%, rgba(74, 99, 224, 0.05) 0%, transparent 40%),
+          radial-gradient(circle at 85% 80%, rgba(232, 103, 46, 0.04) 0%, transparent 40%);
+     --section-gradient: linear-gradient(180deg, var(--bg) 0%, var(--surface-2) 100%);
+}
