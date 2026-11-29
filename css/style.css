@@ -39,7 +39,8 @@ button,[role="button"]{min-height:44px}
 /* nav */
 nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 86%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.nav-in .who{font-family:"Sora",sans-serif;font-weight:800;font-size:15px;margin-right:auto}
+.nav-in .who{font-family:"Sora",sans-serif;font-weight:800;font-size:15px;margin-right:auto;display:flex;align-items:center;gap:9px}
+.nav-logo{width:28px;height:28px;border-radius:8px;flex:none}
 .nav-in .who span{color:var(--accent)}
 .nav-in a.nl{color:var(--ink2);text-decoration:none;font-weight:700;font-size:14px;padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
 .nav-in a.nl:hover{background:var(--chip);color:var(--ink)}
