@@ -50,7 +50,7 @@
       e.target.classList.add('in');
       e.target.querySelectorAll('.count').forEach(runCount);
       if (e.target.classList.contains('count')) runCount(e.target);
-      e.target.querySelectorAll('.bar i').forEach(function(b){ b.style.width = b.getAttribute('data-w') + '%'; });
+      e.target.querySelectorAll('.bar-row .bar i').forEach(function(b){ if (b.getAttribute('data-w')) b.style.width = b.getAttribute('data-w') + '%'; });
       io.unobserve(e.target);
     });
   }, {threshold: .05, rootMargin: '0px 0px 12% 0px'});
@@ -59,7 +59,7 @@
   /* Safety net: nothing stays hidden if observation is missed (e.g. full-page capture) */
   setTimeout(function(){
     document.querySelectorAll('.rv:not(.in)').forEach(function(el){ el.classList.add('in'); });
-    document.querySelectorAll('.bar i').forEach(function(b){ b.style.width = b.getAttribute('data-w') + '%'; });
+    document.querySelectorAll('.bar-row .bar i').forEach(function(b){ if (b.getAttribute('data-w')) b.style.width = b.getAttribute('data-w') + '%'; });
   }, 2600);
 
   /* (hero scroll-parallax removed: it pushed the hero grid down over the marquee strip) */

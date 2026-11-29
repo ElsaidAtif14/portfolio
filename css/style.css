@@ -92,9 +92,9 @@ section{padding:72px 0 8px}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
 .code-card{background:#0a1120;border:1px solid #22304a;border-radius:var(--radius);padding:22px;font-family:"JetBrains Mono",monospace;font-size:13.5px;color:#cfe6f7;box-shadow:var(--shadow);overflow-x:auto}
 .code-card .cm{color:#5f7d99}.code-card .k{color:#38b6f6}.code-card .s{color:#f5b942}.code-card .fn{color:#2dd4bf}
-.code-card .bar{display:flex;gap:7px;margin-bottom:16px}
-.code-card .bar i{width:11px;height:11px;border-radius:50%;background:#22304a;display:block}
-.code-card .bar i:first-child{background:#f07167}.code-card .bar i:nth-child(2){background:#f5b942}.code-card .bar i:nth-child(3){background:#2dd4bf}
+.code-card .dots{display:flex;gap:7px;margin-bottom:16px}
+.code-card .dots i{flex:none;width:12px;height:12px;min-width:12px;border-radius:50%;background:#22304a;display:block}
+.code-card .dots i:first-child{background:#f07167}.code-card .dots i:nth-child(2){background:#f5b942}.code-card .dots i:nth-child(3){background:#2dd4bf}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .fact{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
 .fact b{font-family:"Sora",sans-serif;display:block;font-size:15px;margin-bottom:3px}
@@ -123,9 +123,9 @@ section{padding:72px 0 8px}
 .bar-row{margin-top:14px}
 .bar-row .lab{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--ink2)}
 .bar-row .lab output{font-family:"JetBrains Mono",monospace;color:var(--muted)}
-.bar{height:7px;background:var(--chip);border-radius:99px;margin-top:5px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
-.skill-card.new .bar i{background:var(--amber)}
+.bar-row .bar{height:7px;background:var(--chip);border-radius:99px;margin-top:5px;overflow:hidden}
+.bar-row .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.skill-card.new .bar-row .bar i{background:var(--amber)}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
 .chips span{background:var(--chip);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:700;color:var(--ink2)}
 
