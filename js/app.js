@@ -1,0 +1,139 @@
+
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* scroll progress */
+  var prog = document.getElementById('progress');
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }, {passive:true});
+
+  /* marquee: duplicate for seamless loop */
+  var mq = document.getElementById('mqTrack');
+  mq.innerHTML += mq.innerHTML;
+
+  /* typewriter */
+  var phrases = ['BLoC · Clean Architecture · Firebase','Gemini AI chat, shipped end to end','CI/CD with GitHub Actions & Fastlane','10+ apps built with Flutter & Dart'];
+  var tEl = document.getElementById('typeText');
+  if (reduced) { tEl.textContent = phrases[0]; }
+  else {
+    var pi = 0, ci = 0, del = false;
+    (function tick(){
+      var word = phrases[pi];
+      tEl.textContent = word.slice(0, ci);
+      if (!del) { ci++; if (ci > word.length) { del = true; return setTimeout(tick, 1600); } }
+      else { ci--; if (ci === 0) { del = false; pi = (pi + 1) % phrases.length; } }
+      setTimeout(tick, del ? 26 : 52);
+    })();
+  }
+
+  /* counters */
+  function runCount(el){
+    var to = parseInt(el.getAttribute('data-to'), 10);
+    if (reduced) { el.textContent = to; return; }
+    var start = null;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / 1300, 1);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* reveal + bars + counters */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll('.count').forEach(runCount);
+      if (e.target.classList.contains('count')) runCount(e.target);
+      e.target.querySelectorAll('.bar i').forEach(function(b){ b.style.width = b.getAttribute('data-w') + '%'; });
+      io.unobserve(e.target);
+    });
+  }, {threshold: .05, rootMargin: '0px 0px 12% 0px'});
+  document.querySelectorAll('.rv, .stat').forEach(function(el){ io.observe(el); });
+  document.querySelectorAll('.skill-card').forEach(function(el){ io.observe(el); });
+  /* Safety net: nothing stays hidden if observation is missed (e.g. full-page capture) */
+  setTimeout(function(){
+    document.querySelectorAll('.rv:not(.in)').forEach(function(el){ el.classList.add('in'); });
+    document.querySelectorAll('.bar i').forEach(function(b){ b.style.width = b.getAttribute('data-w') + '%'; });
+  }, 2600);
+
+  /* tilt on project cards (pointer-fine only) */
+  if (!reduced && window.matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.pcard, .featured').forEach(function(card){
+      card.addEventListener('mousemove', function(ev){
+        var r = card.getBoundingClientRect();
+        var x = (ev.clientX - r.left) / r.width - .5;
+        var y = (ev.clientY - r.top) / r.height - .5;
+        card.style.transform = 'perspective(900px) rotateY(' + (x * 5) + 'deg) rotateX(' + (-y * 5) + 'deg)';
+      });
+      card.addEventListener('mouseleave', function(){ card.style.transform = ''; });
+    });
+  }
+
+  /* filters */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('[data-tags]'));
+  var noRes = document.getElementById('noResults');
+  document.querySelectorAll('.fbtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.fbtn').forEach(function(b){ b.classList.remove('on'); });
+      btn.classList.add('on');
+      var f = btn.getAttribute('data-f'), visible = 0;
+      cards.forEach(function(c){
+        var show = f === 'all' || c.getAttribute('data-tags').split(' ').indexOf(f) !== -1;
+        c.classList.toggle('hidden-card', !show);
+        if (show) visible++;
+      });
+      noRes.style.display = visible ? 'none' : 'block';
+    });
+  });
+
+  /* project modal */
+  var DATA = {
+    fantaxi: {title:'FantaXI — Fantasy Football', when:'OCT 2026 – NOV 2026', img:'FantaXI.png', alt:'FantaXI fantasy football app screens',
+      problem:'FPL managers juggle gameweeks, squad value, league rivals and player form across slow, cluttered web pages — especially on mobile.',
+      approach:'A dedicated Flutter dashboard on top of the official FPL API: BLoC/Cubit per feature, Dio with typed models, and Clean Architecture so new insights can be added without touching the data layer.',
+      list:['Live gameweek status and fixtures','Squad picks with player stats and season history','League standings and rival comparison','Match insights powered by FPL data','CI/CD pipeline for repeatable builds'],
+      tags:['Flutter','BLoC / Cubit','Dio','Clean Architecture','FPL API','CI/CD']},
+    satori: {title:'Satori — AI Chat App', when:'JUN 2026 – JUL 2026', img:'satori.png', alt:'Satori AI chat app mockup',
+      problem:'Chat with an AI assistant should feel instant and personal — and conversations should survive sign-outs and device changes.',
+      approach:'Gemini API for generative replies, streamed into a BLoC-driven chat UI, with Firebase Auth for accounts and Cloud Firestore syncing every conversation.',
+      list:['Google Gemini generative AI responses','Firebase Auth sign-in flows','Firestore-backed chat history','BLoC state for streaming messages'],
+      tags:['Flutter','BLoC','Firebase','Gemini API','Firestore']},
+    fruits: {title:'Fruits Hub — E-Commerce', when:'JAN 2026 – MAR 2026', img:'fruits.png', alt:'Fruits Hub e-commerce app mockup',
+      problem:'A grocery store needs the full loop — browse, cart, pay, and stock that stays accurate for every shopper in real time.',
+      approach:'End-to-end shopping flow in Flutter: Firestore as the live inventory source of truth, BLoC for cart and checkout state, and PayPal for payments.',
+      list:['Product catalog with live Firestore inventory','Cart and checkout flow','PayPal payment integration','Firebase backend (Auth + Firestore)'],
+      tags:['Flutter','BLoC','Firebase','PayPal','Firestore']},
+    movies: {title:'Movies App', when:'MAR 2026 – APR 2026', img:'movie.png', alt:'Movies app mockup',
+      problem:'Movie apps are a perfect stress test for architecture: lots of API data, details screens, and state that must stay predictable.',
+      approach:'Built deliberately as a Clean Architecture reference: domain / data / presentation layers, BLoC for state, GetIt for dependency injection and Dio for networking.',
+      list:['Clean Architecture layering, end to end','BLoC state management','GetIt dependency injection','Dio API layer with error handling'],
+      tags:['Flutter','BLoC','Dio','Clean Architecture','GetIt']},
+    hungry: {title:'Hungry App — Food Ordering', when:'RECENT', img:'hungry.png', alt:'Hungry food ordering app mockup',
+      problem:'Food ordering lives or dies on speed: menus, carts and orders have to feel instant and never lose state.',
+      approach:'Clean architecture concepts applied to a real ordering flow, with live API integration through Dio for menus and orders.',
+      list:['Menu browsing from a real API','Cart and ordering flow','Dio networking with structured errors','Clean architecture structure'],
+      tags:['Flutter','Dio','Clean Architecture','REST APIs']}
+  };
+  var modal = document.getElementById('projModal');
+  document.querySelectorAll('[data-open]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var d = DATA[btn.getAttribute('data-open')]; if (!d) return;
+      document.getElementById('mTitle').textContent = d.title;
+      document.getElementById('mWhen').textContent = d.when;
+      var img = document.getElementById('mImg'); img.src = d.img; img.alt = d.alt;
+      document.getElementById('mProblem').textContent = d.problem;
+      document.getElementById('mApproach').textContent = d.approach;
+      document.getElementById('mList').innerHTML = d.list.map(function(x){ return '<li>' + x + '</li>'; }).join('');
+      document.getElementById('mTags').innerHTML = d.tags.map(function(x){ return '<span>' + x + '</span>'; }).join('');
+      if (typeof modal.showModal === 'function') modal.showModal();
+    });
+  });
+  document.getElementById('mClose').addEventListener('click', function(){ modal.close(); });
+  modal.addEventListener('click', function(ev){ if (ev.target === modal) modal.close(); });
+})();

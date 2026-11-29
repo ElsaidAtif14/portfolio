@@ -1,1309 +1,290 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Elsaid Atif</title>
-    <link rel="icon" type="image/png" href="logo.png">
-    <meta
-      name="description"
-      content="Elsaid Atif — Flutter Developer building clean, scalable apps with BLoC, Clean Architecture and Firebase."
-    />
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" type="image/png" href="logo.png" />
+<title>Elsaid Atif — Flutter Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="progress"></div>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+<nav>
+  <div class="nav-in">
+    <div class="who">Elsaid Atif <span>· Flutter</span></div>
+    <a class="nl" href="#about">About</a>
+    <a class="nl" href="#journey">Journey</a>
+    <a class="nl" href="#skills">Skills</a>
+    <a class="nl" href="#projects">Projects</a>
+    <a class="nl nav-cta" href="#contact">Hire me</a>
+  </div>
+</nav>
 
-    <!-- Tailwind CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+<div class="wrap">
 
-    <!-- CSS Stylesheets (Modularized) -->
-    <link rel="stylesheet" href="css/variables.css" />
-    <link rel="stylesheet" href="css/main.css" />
-  </head>
-  <body class="antialiased">
-    <!-- NAV BAR -->
-    <header
-      class="fixed top-0 inset-x-0 z-50 border-b backdrop-blur-md"
-      style="
-        background: rgba(var(--bg-elevated-rgb), 0.85);
-        border-color: var(--border);
-      "
-    >
-      <div id="scrollProgress" class="scroll-progress"></div>
-      <div
-        class="max-w-6xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between"
-      >
-        <a
-          href="#home"
-          class="font-display font-semibold text-lg flex items-center gap-2"
-          style="color: var(--text)"
-        >
-          <span
-            class="w-8 h-8 rounded-lg grid place-items-center text-sm font-mono shadow-lg"
-            style="background: var(--accent); color: var(--bg)"
-            >EA</span
-          >
-          Elsaid <span style="color: var(--accent)">Atif</span>
-        </a>
-
-        <nav class="hidden md:flex items-center gap-8" aria-label="Primary">
-          <a href="#home" class="ide-tab active" data-tab
-            >Home<span class="dot"></span
-          ></a>
-          <a href="#about" class="ide-tab" data-tab
-            >About<span class="dot"></span
-          ></a>
-          <a href="#skills" class="ide-tab" data-tab
-            >Skills<span class="dot"></span
-          ></a>
-          <a href="#projects" class="ide-tab" data-tab
-            >Projects<span class="dot"></span
-          ></a>
-          <a href="#contact" class="ide-tab" data-tab
-            >Contact<span class="dot"></span
-          ></a>
-        </nav>
-
-        <div class="flex items-center gap-3">
-          <button
-            id="themeToggle"
-            class="theme-toggle"
-            aria-label="Toggle color theme"
-          >
-            <svg
-              id="iconMoon"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              style="color: var(--text)"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="1.8"
-                d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"
-              />
-            </svg>
-            <svg
-              id="iconSun"
-              class="hidden"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              style="color: var(--text)"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="1.8"
-                d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.36 6.36l-1.42-1.42M7.05 7.05L5.64 5.64m12.72 0l-1.41 1.41M7.05 16.95l-1.41 1.41M16 12a4 4 0 11-8 0 4 4 0 018 0z"
-              />
-            </svg>
-          </button>
-          <button
-            id="menuBtn"
-            class="md:hidden theme-toggle"
-            aria-label="Open menu"
-            aria-expanded="false"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              style="color: var(--text); width: 19px; height: 19px"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="1.8"
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            </svg>
-          </button>
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="badge rv in"><span class="dot"></span> Available for Flutter work — remote &amp; on-site in Egypt</span>
+        <h1>Elsaid<br><span class="grad">Atif</span></h1>
+        <div class="role">Flutter Developer &amp; Software Engineer</div>
+        <div class="type-line" aria-hidden="true"><span id="typeText"></span><span class="caret"></span></div>
+        <div class="term"><span class="p">$</span> flutter build --release<br><span class="ok">✓</span> Built 10+ apps · Clean Architecture · BLoC · Firebase</div>
+        <p class="lead">I build production-style Flutter apps end to end — clean architecture, predictable state management, real APIs and backends, and CI/CD pipelines that ship with confidence.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#projects">View projects ↓</a>
+          <a class="btn" href="https://drive.google.com/file/d/15p-ZSaCPGq5pVQYRX-CkIRNrFbzoh8eT/view?usp=sharing" target="_blank" rel="noopener">Download CV</a>
+          <a class="btn" href="https://github.com/ElsaidAtif14" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div class="stats">
+          <div class="stat rv"><b><span class="count" data-to="10">10</span>+</b><span>Apps built</span></div>
+          <div class="stat rv d1"><b><span class="count" data-to="5">5</span></b><span>Featured projects</span></div>
+          <div class="stat rv d2"><b><span class="count" data-to="2">2</span>+</b><span>Years of experience</span></div>
+          <div class="stat rv d3"><b><span class="count" data-to="20">20</span>+</b><span>Technologies</span></div>
         </div>
       </div>
-
-      <div
-        id="mobileMenu"
-        class="md:hidden border-t shadow-lg backdrop-blur-md"
-        style="
-          border-color: var(--border);
-          background: rgba(var(--bg-elevated-rgb), 0.95);
-        "
-      >
-        <nav
-          class="flex flex-col px-5 py-4 gap-4 font-mono text-sm"
-          aria-label="Mobile"
-        >
-          <a href="#home" class="ide-tab" data-tab data-mobile>Home</a>
-          <a href="#about" class="ide-tab" data-tab data-mobile>About</a>
-          <a href="#skills" class="ide-tab" data-tab data-mobile>Skills</a>
-          <a href="#projects" class="ide-tab" data-tab data-mobile>Projects</a>
-          <a href="#contact" class="ide-tab" data-tab data-mobile>Contact</a>
-        </nav>
+      <div class="portrait-card rv d1">
+        <div class="frame"><img src="photo_1.jpeg" alt="Portrait of Elsaid Atif, Flutter developer" fetchpriority="high"></div>
+        <div class="float-chip fc1">📱 Flutter · Dart</div>
+        <div class="float-chip fc2">🎓 B.Sc. IT — Excellent</div>
       </div>
-    </header>
-    <!-- HERO -->
-    <section
-      id="home"
-      class="relative pt-44 pb-28 px-5 md:px-8 overflow-hidden"
-    >
-      <div class="grid-glow"></div>
-      <div
-        class="blob floaty"
-        style="
-          width: 380px;
-          height: 380px;
-          background: var(--accent);
-          top: -40px;
-          right: -60px;
-        "
-      ></div>
-      <div
-        class="blob floaty"
-        style="
-          width: 300px;
-          height: 300px;
-          background: var(--accent-2);
-          bottom: -20px;
-          left: -40px;
-          animation-delay: 2s;
-        "
-      ></div>
+    </div>
 
-      <div
-        class="max-w-6xl mx-auto relative grid md:grid-cols-2 gap-16 items-center"
-      >
-        <div class="reveal">
-          <p class="eyebrow mb-5">Flutter Developer</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="mq-track" id="mqTrack">
+        <span>Flutter</span><span>Dart</span><span>BLoC / Cubit</span><span>Clean Architecture</span><span>Firebase</span><span>Supabase</span><span>Dio · REST APIs</span><span>GitHub Actions</span><span>Fastlane</span><span>Gemini AI</span><span>Google Maps</span><span>Hive · SQLite</span><span>GetIt</span><span>Figma</span><span>Postman</span>
+      </div>
+    </div>
+  </header>
 
-          <h1
-            class="font-display text-5xl sm:text-6xl font-bold leading-[1.05] mb-5 text-gradient flex items-center gap-3"
-            data-text="Elsaid Atif"
-          >
-            <!-- الاسم المتحرك (Typewriter) -->
-            <span id="name-typewriter"></span>
-            <span
-              class="cursor-blink"
-              style="color: var(--accent); font-weight: bold"
-              >_</span
-            >
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head rv">
+      <div class="k">// about</div>
+      <h2>An engineer who ships real apps</h2>
+      <p>Information Technology graduate (Network specialization) who has been building Flutter apps independently since January 2024 — 10+ projects across e-commerce, AI chat, media and sports data.</p>
+    </div>
+    <div class="about-grid">
+      <div class="code-card rv" aria-label="Profile summary in Dart style">
+        <div class="bar"><i></i><i></i><i></i></div>
+<pre style="margin:0;white-space:pre-wrap"><span class="cm">// profile.dart</span>
+<span class="k">final</span> profile = {
+  <span class="s">'name'</span>: <span class="s">'Elsaid Atif'</span>,
+  <span class="s">'role'</span>: <span class="s">'Flutter Developer'</span>,
+  <span class="s">'location'</span>: <span class="s">'Menouf, Monufia, Egypt'</span>,
+  <span class="s">'university'</span>: <span class="s">'Delta Technological University'</span>,
+  <span class="s">'degree'</span>: <span class="s">'B.Sc. IT — Excellent'</span>,
+  <span class="s">'focus'</span>: [<span class="s">'BLoC'</span>, <span class="s">'Clean Arch'</span>, <span class="s">'Firebase'</span>],
+  <span class="s">'shipping'</span>: [<span class="s">'GitHub Actions'</span>, <span class="s">'Fastlane'</span>],
+};</pre>
+      </div>
+      <div class="facts">
+        <div class="fact rv"><b>📍 Based in</b><span>Menouf, Monufia, Egypt — open to remote work</span></div>
+        <div class="fact rv d1"><b>🎓 Education</b><span>B.Sc. Information Technology, Delta Technological University (2022–2026) — Excellent</span></div>
+        <div class="fact rv d2"><b>💼 Experience</b><span>Independent Flutter Developer since Jan 2024 · 10+ projects delivered</span></div>
+        <div class="fact rv d3"><b>🧱 How I build</b><span>Clean Architecture + MVVM, BLoC/Cubit, code reviews, clean code practices</span></div>
+      </div>
+      <div class="about-copy rv">
+        <p>I care about apps that stay maintainable after the first release: layered architecture, dependency injection with GetIt, typed API layers with Dio, and local storage that survives real-world use (Hive, SQLite, Secure Storage).</p>
+        <p>Recently I've been adding the delivery side too — CI/CD with GitHub Actions and Fastlane — plus AI features through the Gemini API and location features with Google Maps.</p>
+      </div>
+    </div>
+  </section>
 
-            <!-- اللمبة المضيئة بجانبه -->
-            <span class="relative flex h-4 w-4">
-              <span
-                class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
-                style="background: var(--accent)"
-              ></span>
-              <span
-                class="relative inline-flex rounded-full h-4 w-4"
-                style="background: var(--accent)"
-              ></span>
-            </span>
-          </h1>
+  <!-- TIMELINE -->
+  <section id="journey">
+    <div class="sec-head rv">
+      <div class="k">// journey</div>
+      <h2>From classroom to shipped apps</h2>
+    </div>
+    <div class="tl">
+      <div class="tl-item rv"><div class="when">OCT 2022</div><h3>Started B.Sc. Information Technology</h3><p>Delta Technological University — Network specialization. Foundations in software, networks and systems.</p></div>
+      <div class="tl-item rv"><div class="when">JAN 2024</div><h3>Independent Flutter Developer</h3><p>Started building Flutter apps professionally — cross-platform Android &amp; iOS from a single Dart codebase.</p><span class="tag">10+ projects since</span></div>
+      <div class="tl-item rv"><div class="when">JAN – MAR 2026</div><h3>Fruits Hub — E-Commerce</h3><p>Full shopping flow with Firebase and PayPal checkout.</p></div>
+      <div class="tl-item rv"><div class="when">JUN – JUL 2026</div><h3>Satori — AI Chat</h3><p>Gemini-powered chat with Firebase Auth and Firestore.</p></div>
+      <div class="tl-item rv"><div class="when">JUL 2026</div><h3>Graduated — Excellent</h3><p>Completed the B.Sc. in Information Technology with an Excellent grade.</p><span class="tag">Class of 2026</span></div>
+      <div class="tl-item rv"><div class="when">OCT – NOV 2026</div><h3>FantaXI — Fantasy Football</h3><p>Newest build: a full Fantasy Premier League dashboard powered by the FPL API, with CI/CD.</p><span class="tag">Latest project</span></div>
+    </div>
+  </section>
 
-          <p
-            class="text-xl md:text-2xl mb-6 font-semibold"
-            style="color: var(--text-dim)"
-          >
-            Flutter Developer &amp; SW Engineer
-          </p>
-          <!-- أزرار السوشيال ميديا تحت الاسم -->
-          <div class="flex items-center gap-4 mb-6">
-            <!-- GitHub -->
-            <a
-              href="https://github.com/ElsaidAtif14"
-              target="_blank"
-              class="w-12 h-12 rounded-full surface border flex items-center justify-center transition-all duration-300 hover:scale-110"
-              style="border-color: var(--border); color: var(--text-dim)"
-              title="GitHub"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
-                />
-              </svg>
-            </a>
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head rv">
+      <div class="k">// skills</div>
+      <h2>Tech stack, grouped the way I use it</h2>
+      <p>Bars show working confidence from real projects — and the newest addition, CI/CD, finally gets its own card.</p>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-card rv">
+        <h3><span class="ic">💻</span> Languages &amp; Frameworks</h3>
+        <div class="bar-row"><div class="lab">Flutter <output>95%</output></div><div class="bar"><i data-w="95"></i></div></div>
+        <div class="bar-row"><div class="lab">Dart <output>92%</output></div><div class="bar"><i data-w="92"></i></div></div>
+        <div class="chips"><span>OOP</span><span>Async / Streams</span><span>Null Safety</span></div>
+      </div>
+      <div class="skill-card rv d1">
+        <h3><span class="ic">🧩</span> Architecture &amp; State</h3>
+        <div class="bar-row"><div class="lab">BLoC / Cubit <output>93%</output></div><div class="bar"><i data-w="93"></i></div></div>
+        <div class="bar-row"><div class="lab">Clean Architecture <output>90%</output></div><div class="bar"><i data-w="90"></i></div></div>
+        <div class="chips"><span>MVVM</span><span>Provider</span><span>GetIt (DI)</span></div>
+      </div>
+      <div class="skill-card rv d2">
+        <h3><span class="ic">☁️</span> Backend &amp; Databases</h3>
+        <div class="bar-row"><div class="lab">Firebase <output>90%</output></div><div class="bar"><i data-w="90"></i></div></div>
+        <div class="bar-row"><div class="lab">Supabase <output>78%</output></div><div class="bar"><i data-w="78"></i></div></div>
+        <div class="chips"><span>Auth</span><span>Firestore</span><span>SQLite</span><span>Hive</span><span>Secure Storage</span></div>
+      </div>
+      <div class="skill-card rv">
+        <h3><span class="ic">🌐</span> APIs &amp; Networking</h3>
+        <div class="bar-row"><div class="lab">REST APIs + Dio <output>92%</output></div><div class="bar"><i data-w="92"></i></div></div>
+        <div class="bar-row"><div class="lab">Retrofit / JSON <output>84%</output></div><div class="bar"><i data-w="84"></i></div></div>
+        <div class="chips"><span>Error handling</span><span>Caching</span><span>Postman</span></div>
+      </div>
+      <div class="skill-card rv d1">
+        <h3><span class="ic">✨</span> Advanced Features</h3>
+        <div class="bar-row"><div class="lab">Gemini AI API <output>82%</output></div><div class="bar"><i data-w="82"></i></div></div>
+        <div class="bar-row"><div class="lab">Google Maps <output>80%</output></div><div class="bar"><i data-w="80"></i></div></div>
+        <div class="chips"><span>Generative AI</span><span>PayPal checkout</span><span>Push-ready auth flows</span></div>
+      </div>
+      <div class="skill-card new rv d2">
+        <h3><span class="ic">🚀</span> CI/CD &amp; Tools <span class="new-pill">NEW</span></h3>
+        <div class="bar-row"><div class="lab">GitHub Actions <output>85%</output></div><div class="bar"><i data-w="85"></i></div></div>
+        <div class="bar-row"><div class="lab">Fastlane <output>80%</output></div><div class="bar"><i data-w="80"></i></div></div>
+        <div class="chips"><span>Git &amp; GitHub</span><span>Figma</span><span>Automated builds</span><span>Release pipelines</span></div>
+      </div>
+    </div>
+  </section>
 
-            <!-- LinkedIn -->
-            <a
-              href="https://www.linkedin.com/in/elsaid-atif-6875812a3/"
-              target="_blank"
-              class="w-12 h-12 rounded-full surface border flex items-center justify-center transition-all duration-300 hover:scale-110"
-              style="border-color: var(--border); color: var(--text-dim)"
-              title="LinkedIn"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
-                />
-              </svg>
-            </a>
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-head rv">
+      <div class="k">// projects</div>
+      <h2>Selected projects</h2>
+      <p>Filter by the technology you care about, and open any project for the problem, the approach and the feature list.</p>
+    </div>
+    <div class="filters rv" role="group" aria-label="Filter projects by technology">
+      <button class="fbtn on" data-f="all">All projects</button>
+      <button class="fbtn" data-f="bloc">BLoC</button>
+      <button class="fbtn" data-f="firebase">Firebase</button>
+      <button class="fbtn" data-f="dio">Dio</button>
+      <button class="fbtn" data-f="clean">Clean Architecture</button>
+    </div>
 
-            <!-- Facebook -->
-            <a
-              href="https://www.facebook.com/anaelsaid.atif/?locale=ar_AR"
-              target="_blank"
-              class="w-12 h-12 rounded-full surface border flex items-center justify-center transition-all duration-300 hover:scale-110"
-              style="border-color: var(--border); color: var(--text-dim)"
-              title="Facebook"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"
-                />
-              </svg>
-            </a>
-
-            <!-- Instagram -->
-            <a
-              href="https://www.instagram.com/elsaidatif14/"
-              target="_blank"
-              class="w-12 h-12 rounded-full surface border flex items-center justify-center transition-all duration-300 hover:scale-110"
-              style="border-color: var(--border); color: var(--text-dim)"
-              title="Instagram"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
-                />
-              </svg>
-            </a>
-
-            <!-- WhatsApp -->
-            <a
-              href="https://wa.me/+201096245472"
-              target="_blank"
-              class="w-12 h-12 rounded-full surface border flex items-center justify-center transition-all duration-300 hover:scale-110"
-              style="border-color: var(--border); color: var(--text-dim)"
-              title="WhatsApp"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"
-                />
-              </svg>
-            </a>
-
-            <!-- لينك فاضي (تقدر تغير الـ href وتحط الأيقونة بتاعتك) -->
-            <!-- <a
-              href="#"
-              target="_blank"
-              class="w-12 h-12 rounded-full surface border flex items-center justify-center transition-all duration-300 hover:scale-110"
-              style="border-color: var(--border); color: var(--text-dim)"
-              title="Custom Link"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"
-                />
-              </svg>
-            </a> -->
-          </div>
-          <div class="flex flex-wrap items-center gap-4 mb-8">
-            <a href="#contact" class="btn-primary px-6 py-3 rounded-xl text-sm"
-              >Get in touch</a
-            >
-            <a
-              href="Elsaid_Atif.pdf"
-              download
-              class="btn-outline px-6 py-3 rounded-xl text-sm flex items-center gap-2"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                style="width: 16px; height: 16px"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="1.8"
-                  d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"
-                />
-              </svg>
-              Download CV
-            </a>
-          </div>
-
-          <div
-            class="surface rounded-xl px-4 py-3 inline-flex items-center gap-2 font-mono text-xs shadow-inner"
-            style="color: var(--text-dim)"
-          >
-            <span style="color: var(--mint)">$</span>
-            <span>flutter build --release</span>
-            <span style="color: var(--mint)">✓ built 10+ apps</span>
-            <span class="cursor-blink" style="color: var(--accent)">▍</span>
-          </div>
-
-          <div class="hero-stats mt-5 grid grid-cols-3 gap-3 max-w-md">
-            <div class="hero-stat reveal reveal-delay-1">
-              <strong>10+</strong>
-              <span>Apps built</span>
-            </div>
-            <div class="hero-stat reveal reveal-delay-1">
-              <strong>5</strong>
-              <span>Projects</span>
-            </div>
-            <div class="hero-stat reveal reveal-delay-2">
-              <strong>Clean</strong>
-              <span>Architecture</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex justify-center md:justify-end reveal reveal-delay-2">
-          <div class="relative floaty" style="width: 320px">
-            <div
-              class="absolute -top-4 -left-4 w-20 h-20 rounded-2xl -z-10 animate-pulse"
-              style="border: 2px solid var(--accent); opacity: 0.5"
-            ></div>
-            <div
-              class="absolute -bottom-5 -right-5 w-24 h-24 rounded-full -z-10"
-              style="
-                background: rgba(var(--accent-2-rgb), 0.25);
-                filter: blur(10px);
-              "
-            ></div>
-
-            <div
-              class="photo-frame surface rounded-2xl overflow-hidden shadow-2xl"
-              style="aspect-ratio: 4/5"
-            >
-              <img
-                src="photo_1.jpeg"
-                alt="Portrait of Elsaid Atif"
-                class="w-full h-full object-cover"
-                loading="lazy"
-              />
-            </div>
-
-            <div
-              class="surface rounded-xl px-4 py-3 flex items-center gap-3 absolute -bottom-6 left-1/2 -translate-x-1/2 w-max shadow-xl border-glass"
-            >
-              <span
-                class="w-2.5 h-2.5 rounded-full animate-ping"
-                style="background: var(--mint)"
-              ></span>
-              <span class="font-mono text-xs" style="color: var(--text-dim)"
-                >Available for Flutter work</span
-              >
-            </div>
-          </div>
+    <article class="featured rv" data-tags="bloc dio clean" data-proj="fantaxi">
+      <div class="imgwrap"><img src="FantaXI.png" alt="FantaXI fantasy football app screens" loading="lazy"></div>
+      <div class="body">
+        <span class="feat-pill">★ FEATURED · LATEST</span>
+        <h3>FantaXI — Fantasy Football</h3>
+        <div class="when">OCT 2026 – NOV 2026</div>
+        <p>A Fantasy Premier League dashboard with live gameweeks, squad picks, league standings, season history, player stats and match insights — all powered by the official FPL API.</p>
+        <div class="tags"><span>Flutter</span><span>BLoC / Cubit</span><span>Dio</span><span>Clean Architecture</span><span>CI/CD</span></div>
+        <div class="card-actions">
+          <button class="abtn solid" data-open="fantaxi">View details</button>
+          <a class="abtn" href="https://github.com/ElsaidAtif14" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
-    </section>
-    <!-- ABOUT -->
-    <section
-      id="about"
-      class="px-5 md:px-8 py-24 section-gradient-bg border-y"
-      style="border-color: var(--border)"
-    >
-      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-14 items-center">
-        <div class="reveal">
-          <p class="eyebrow mb-4">About Me</p>
-          <h2
-            class="font-display text-3xl md:text-4xl font-bold mb-6 text-gradient"
-          >
-            An SW engineer who ships real apps
-          </h2>
+    </article>
 
-          <!-- الثلاثة بارغرافات مدمجين في فقرة واحدة متصلة -->
-          <p
-            id="typewriter-text"
-            class="leading-relaxed mb-4 text-balance"
-            style="color: var(--text-dim)"
-          ></p>
+    <div class="proj-grid">
+      <article class="pcard rv" data-tags="bloc firebase" data-proj="satori">
+        <div class="imgwrap"><img src="satori.png" alt="Satori AI chat app mockup" loading="lazy"></div>
+        <div class="body">
+          <div class="when">JUN 2026 – JUL 2026</div>
+          <h3>Satori — AI Chat App</h3>
+          <p>AI-powered chat wired to Google's Gemini API, with Firebase Auth and Cloud Firestore conversation history.</p>
+          <div class="tags"><span>Flutter</span><span>BLoC</span><span>Firebase</span><span>Gemini API</span></div>
+          <div class="card-actions"><button class="abtn solid" data-open="satori">Details</button><a class="abtn" href="https://github.com/ElsaidAtif14" target="_blank" rel="noopener">GitHub ↗</a></div>
         </div>
+      </article>
 
-        <div
-          class="surface rounded-2xl p-6 font-mono text-sm leading-relaxed reveal reveal-delay-1 shadow-xl"
-        >
-          <p style="color: var(--text-faint)">// profile.dart</p>
-          <p>
-            <span style="color: var(--accent-2)">final</span>
-            <span style="color: var(--text)">profile</span> = {
-          </p>
-          <p class="pl-4">
-            <span style="color: var(--mint)">'name'</span>:
-            <span style="color: var(--accent)">'Elsayed Atif'</span>,
-          </p>
-          <p class="pl-4">
-            <span style="color: var(--mint)">'role'</span>:
-            <span style="color: var(--accent)">'Flutter Developer'</span>,
-          </p>
-          <p class="pl-4">
-            <span style="color: var(--mint)">'location'</span>:
-            <span style="color: var(--accent)">'Menouf, Monufia, Egypt'</span>,
-          </p>
-          <p class="pl-4">
-            <span style="color: var(--mint)">'university'</span>:
-            <span style="color: var(--accent)">'Delta Tech University'</span>,
-          </p>
-          <p class="pl-4">
-            <span style="color: var(--mint)">'focus'</span>: [<span
-              style="color: var(--accent)"
-              >'BLoC'</span
-            >, <span style="color: var(--accent)">'Clean Arch'</span>,
-            <span style="color: var(--accent)">'Firebase'</span>],
-          </p>
-          <p>};</p>
+      <article class="pcard rv d1" data-tags="bloc firebase" data-proj="fruits">
+        <div class="imgwrap"><img src="fruits.png" alt="Fruits Hub e-commerce app mockup" loading="lazy"></div>
+        <div class="body">
+          <div class="when">JAN 2026 – MAR 2026</div>
+          <h3>Fruits Hub — E-Commerce</h3>
+          <p>Full e-commerce flow with PayPal checkout and live inventory synced through Firestore.</p>
+          <div class="tags"><span>Flutter</span><span>BLoC</span><span>Firebase</span><span>PayPal</span></div>
+          <div class="card-actions"><button class="abtn solid" data-open="fruits">Details</button><a class="abtn" href="https://github.com/ElsaidAtif14" target="_blank" rel="noopener">GitHub ↗</a></div>
         </div>
+      </article>
+
+      <article class="pcard rv" data-tags="bloc dio clean" data-proj="movies">
+        <div class="imgwrap"><img src="movie.png" alt="Movies app mockup" loading="lazy"></div>
+        <div class="body">
+          <div class="when">MAR 2026 – APR 2026</div>
+          <h3>Movies App</h3>
+          <p>A reference build for Clean Architecture layers — BLoC for state, GetIt for dependency injection, Dio for the API layer.</p>
+          <div class="tags"><span>Flutter</span><span>BLoC</span><span>Dio</span><span>Clean Arch</span></div>
+          <div class="card-actions"><button class="abtn solid" data-open="movies">Details</button><a class="abtn" href="https://github.com/ElsaidAtif14" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+      </article>
+
+      <article class="pcard rv d1" data-tags="dio clean" data-proj="hungry">
+        <div class="imgwrap"><img src="hungry.png" alt="Hungry food ordering app mockup" loading="lazy"></div>
+        <div class="body">
+          <div class="when">RECENT</div>
+          <h3>Hungry App — Food Ordering</h3>
+          <p>Food ordering built with clean architecture concepts and real API integration using Dio.</p>
+          <div class="tags"><span>Flutter</span><span>Dio</span><span>Clean Architecture</span></div>
+          <div class="card-actions"><button class="abtn solid" data-open="hungry">Details</button><a class="abtn" href="https://github.com/ElsaidAtif14" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+      </article>
+    </div>
+    <p id="noResults" style="display:none;color:var(--muted);text-align:center;padding:26px 0">No projects match this filter yet.</p>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="sec-head rv">
+      <div class="k">// what I do</div>
+      <h2>What I can build for you</h2>
+    </div>
+    <div class="svc-grid">
+      <div class="svc rv"><div class="ic">📱</div><h3>Cross-platform apps</h3><p>One Dart codebase for Android &amp; iOS, structured with Clean Architecture so features stay easy to extend.</p></div>
+      <div class="svc rv d1"><div class="ic">🔌</div><h3>APIs &amp; backends</h3><p>REST integration with Dio, Firebase / Supabase backends, auth, realtime data and offline-friendly local storage.</p></div>
+      <div class="svc rv d2"><div class="ic">🚀</div><h3>CI/CD &amp; releases</h3><p>GitHub Actions pipelines and Fastlane automation for repeatable builds and painless store releases.</p></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact rv">
+      <h2>Let's build something</h2>
+      <p>Have an app idea or a Flutter role to fill? My inbox is open — I usually reply within a day.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="mailto:elsaidatif9@gmail.com">✉ elsaidatif9@gmail.com</a>
+        <a class="btn" href="https://github.com/ElsaidAtif14" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="https://drive.google.com/file/d/15p-ZSaCPGq5pVQYRX-CkIRNrFbzoh8eT/view?usp=sharing" target="_blank" rel="noopener">Download CV</a>
       </div>
-    </section>
-    <!-- --------------------------------------------------------------- -->
-    <!-- SKILLS -->
-    <section id="skills" class="px-5 md:px-8 py-24">
-      <div class="max-w-6xl mx-auto">
-        <div class="mb-14 reveal">
-          <p class="eyebrow mb-4">Skills & Technologies</p>
-          <h2 class="font-display text-3xl md:text-4xl font-bold">
-            Tech Stack & Tools
-          </h2>
-        </div>
+      <p style="margin-top:18px;font-size:13.5px">📍 Menouf, Monufia, Egypt · Remote-friendly</p>
+    </div>
+  </section>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Languages & Frameworks -->
-          <div class="skill-card surface rounded-2xl p-6 reveal">
-            <div class="flex items-center gap-3 mb-4">
-              <div
-                class="w-12 h-12 rounded-xl grid place-items-center shadow-md p-2.5"
-                style="background: rgba(var(--accent-rgb), 0.15)"
-              >
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg"
-                  alt="Flutter"
-                  class="w-full h-full object-contain"
-                />
-              </div>
-              <div
-                class="w-10 h-10 rounded-xl grid place-items-center shadow-md p-2"
-                style="background: rgba(var(--accent-2-rgb), 0.15)"
-              >
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg"
-                  alt="Dart"
-                  class="w-full h-full object-contain"
-                />
-              </div>
-            </div>
-            <h3 class="font-display font-semibold mb-3">
-              Languages &amp; Frameworks
-            </h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="pill">Dart</span>
-              <span class="pill">Flutter</span>
-              <span class="pill">OOP</span>
-            </div>
-          </div>
+  <footer>
+    © 2026 Elsaid Atif · Flutter Developer · Redesign concept —
+    live site: <a href="https://elsaidatif14.github.io/portfolio/" target="_blank" rel="noopener">elsaidatif14.github.io/portfolio</a>
+  </footer>
+</div>
 
-          <!-- State Management & Architecture -->
-          <div class="skill-card surface rounded-2xl p-6 reveal reveal-delay-1">
-            <div class="flex items-center gap-3 mb-4">
-              <div
-                class="w-12 h-12 rounded-xl grid place-items-center shadow-md p-2"
-                style="background: rgba(var(--accent-2-rgb), 0.15)"
-              >
-                <img
-                  src="https://avatars.githubusercontent.com/u/55018617?s=200&v=4"
-                  alt="BLoC"
-                  class="w-full h-full object-contain rounded-lg"
-                />
-              </div>
-              <div
-                class="w-10 h-10 rounded-xl grid place-items-center shadow-md p-2"
-                style="background: rgba(var(--accent-rgb), 0.15)"
-              >
-                <span
-                  class="font-display font-bold text-xs"
-                  style="color: var(--accent)"
-                  >Clean Arch</span
-                >
-              </div>
-            </div>
-            <h3 class="font-display font-semibold mb-3">
-              Architecture &amp; State
-            </h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="pill">BLoC</span>
-              <span class="pill">Cubit</span>
-              <span class="pill">MVVM</span>
-              <span class="pill">Clean Arch</span>
-              <span class="pill">Provider</span>
-              <span class="pill">GetIt</span>
-            </div>
-          </div>
+<dialog id="projModal" aria-labelledby="mTitle">
+  <button class="xbtn" id="mClose" aria-label="Close details">✕</button>
+  <div class="modal-in">
+    <img id="mImg" src="FantaXI.png" alt="Project preview">
+    <div class="when" id="mWhen"></div>
+    <h3 id="mTitle"></h3>
+    <h4>The problem</h4><p id="mProblem"></p>
+    <h4>The approach</h4><p id="mApproach"></p>
+    <h4>Highlights</h4><ul id="mList"></ul>
+    <h4>Stack</h4><div class="tags" id="mTags" style="margin-top:6px"></div>
+    <div class="card-actions"><a class="abtn solid" href="https://github.com/ElsaidAtif14" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+  </div>
+</dialog>
 
-          <!-- Backend & Databases -->
-          <div class="skill-card surface rounded-2xl p-6 reveal reveal-delay-2">
-            <div class="flex items-center gap-3 mb-4 flex-wrap">
-              <div
-                class="w-11 h-11 rounded-xl grid place-items-center shadow-md p-2"
-                style="background: rgba(255, 202, 40, 0.15)"
-                title="Firebase"
-              >
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg"
-                  alt="Firebase"
-                  class="w-full h-full object-contain"
-                />
-              </div>
-              <div
-                class="w-11 h-11 rounded-xl grid place-items-center shadow-md p-2"
-                style="background: rgba(62, 207, 142, 0.15)"
-                title="Supabase"
-              >
-                <img
-                  src="https://www.vectorlogo.zone/logos/supabase/supabase-icon.svg"
-                  alt="Supabase"
-                  class="w-full h-full object-contain"
-                />
-              </div>
-              <div
-                class="w-11 h-11 rounded-xl grid place-items-center shadow-md p-2.5"
-                style="background: rgba(var(--accent-rgb), 0.15)"
-                title="SQLite"
-              >
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg"
-                  alt="SQLite"
-                  class="w-full h-full object-contain"
-                />
-              </div>
-            </div>
-            <h3 class="font-display font-semibold mb-3">
-              Backend &amp; Databases
-            </h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="pill">Firebase</span>
-              <span class="pill">Supabase</span>
-              <span class="pill">SQLite</span>
-              <span class="pill">Hive</span>
-              <span class="pill">Shared Prefs</span>
-              <span class="pill">Secure Storage</span>
-            </div>
-          </div>
-
-          <!-- APIs & Networking -->
-          <div class="skill-card surface rounded-2xl p-6 reveal">
-            <div class="flex items-center gap-3 mb-4">
-              <div
-                class="w-12 h-12 rounded-xl grid place-items-center shadow-md p-2.5"
-                style="background: rgba(var(--accent-rgb), 0.15)"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="var(--accent)"
-                  style="width: 22px; height: 22px"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="1.8"
-                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.97-4.03 9-9 9-1.6 0-3.1-.42-4.4-1.16L3 21l1.16-4.6A8.96 8.96 0 013 12c0-4.97 4.03-9 9-9s9 4.03 9 9z"
-                  />
-                </svg>
-              </div>
-              <div
-                class="w-10 h-10 rounded-xl grid place-items-center shadow-md p-2"
-                style="background: rgba(var(--accent-2-rgb), 0.15)"
-              >
-                <span
-                  class="font-display font-bold text-xs"
-                  style="color: var(--accent-2)"
-                  >Dio</span
-                >
-              </div>
-            </div>
-            <h3 class="font-display font-semibold mb-3">
-              APIs &amp; Networking
-            </h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="pill">REST APIs</span>
-              <span class="pill">Dio</span>
-              <span class="pill">Retrofit</span>
-              <span class="pill">JSON Parsing</span>
-            </div>
-          </div>
-
-          <!-- Maps & AI Integration -->
-          <div class="skill-card surface rounded-2xl p-6 reveal reveal-delay-1">
-            <div class="flex items-center gap-3 mb-4">
-              <div
-                class="w-12 h-12 rounded-xl grid place-items-center shadow-md p-2.5"
-                style="background: rgba(66, 133, 244, 0.15)"
-                title="Google Maps"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="#4285F4"
-                  style="width: 22px; height: 22px"
-                >
-                  <path
-                    d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
-                  />
-                </svg>
-              </div>
-              <div
-                class="w-10 h-10 rounded-xl grid place-items-center shadow-md p-2.5"
-                style="background: rgba(108, 140, 255, 0.15)"
-                title="AI Generative"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="var(--accent)"
-                  style="width: 20px; height: 20px"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="1.8"
-                    d="M13 10V3L4 14h7v7l9-11h-7z"
-                  />
-                </svg>
-              </div>
-            </div>
-            <h3 class="font-display font-semibold mb-3">Advanced Features</h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="pill">Google Maps</span>
-              <span class="pill">Gemini AI API</span>
-              <span class="pill">Generative AI</span>
-            </div>
-          </div>
-
-          <!-- Tools & Version Control -->
-          <div class="skill-card surface rounded-2xl p-6 reveal reveal-delay-2">
-            <div class="flex items-center gap-3 mb-4">
-              <div
-                class="w-12 h-12 rounded-xl grid place-items-center shadow-md p-2.5"
-                style="background: rgba(240, 80, 50, 0.15)"
-              >
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"
-                  alt="Git"
-                  class="w-full h-full object-contain"
-                />
-              </div>
-              <div
-                class="w-10 h-10 rounded-xl grid place-items-center shadow-md p-2.5"
-                style="background: rgba(242, 78, 30, 0.15)"
-              >
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg"
-                  alt="Figma"
-                  class="w-full h-full object-contain"
-                />
-              </div>
-              <div
-                class="w-10 h-10 rounded-xl grid place-items-center shadow-md p-2.5"
-                style="background: rgba(242, 78, 30, 0.15)"
-              >
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original-wordmark.svg"
-                  alt="GitHub"
-                  class="w-full h-full object-contain"
-                />
-              </div>
-              <div
-                class="w-10 h-10 rounded-xl grid place-items-center shadow-md p-2.5"
-                style="background: rgba(242, 78, 30, 0.15)"
-              >
-                <img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg"
-                  alt="Postman"
-                  class="w-full h-full object-contain"
-                />
-              </div>
-            </div>
-            <h3 class="font-display font-semibold mb-3">
-              Tools &amp; Workflow
-            </h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="pill">Git</span>
-              <span class="pill">GitHub</span>
-              <span class="pill">Postman</span>
-              <span class="pill">Figma</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- ---------------------------------------------------------------------- -->
-   <!-- PROJECTS -->
-    <section
-      id="projects"
-      class="px-5 md:px-8 py-24 section-gradient-bg border-y"
-      style="border-color: var(--border)"
-    >
-      <div class="max-w-6xl mx-auto">
-        <div class="mb-14 reveal">
-          <p class="eyebrow mb-4">Selected Projects</p>
-          <h2 class="font-display text-3xl md:text-4xl font-bold">
-            Recent builds
-          </h2>
-          <p
-            class="mt-3 max-w-xl text-balance"
-            style="color: var(--text-faint)"
-          >
-            Modular Flutter apps built to practice different slices of the
-            stack.
-          </p>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-8">
-          
-          <!-- المشروع الاول: Satori -->
-          <article class="project-card surface rounded-2xl overflow-hidden border-glass flex flex-col justify-between reveal">
-            <div>
-              <!-- مكان صورة الموكب/الغلاف -->
-              <div class="w-full h-52 overflow-hidden relative border-b" style="border-color: var(--border); background: var(--surface-2);">
-                <img src="satori.png" alt="Satori App Mockup" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy" />
-              </div>
-              <div class="p-6">
-                <div class="flex items-start justify-between mb-3">
-                  <h3 class="font-display text-lg font-semibold">
-                    Satori — AI Chat App
-                  </h3>
-                  <a
-                    href="https://github.com/ElsaidAtif14/Satori-Ai"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="GitHub"
-                    class="opacity-70 hover:opacity-100 transition"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      style="width: 18px; height: 18px"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="1.8"
-                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                      />
-                    </svg>
-                  </a>
-                </div>
-                <p class="text-xs font-mono mb-4" style="color: var(--text-faint)">
-                  Jun 2026 – Jul 2026
-                </p>
-                <p
-                  class="text-sm mb-4 leading-relaxed"
-                  style="color: var(--text-dim)"
-                >
-                  AI-powered chat app wired to Google's Gemini API with Firebase
-                  Auth & Cloud Firestore.
-                </p>
-              </div>
-            </div>
-            <div class="px-6 pb-6 pt-0 flex flex-wrap gap-2">
-              <span class="pill">Flutter</span><span class="pill">BLoC</span
-              ><span class="pill">Firebase</span><span class="pill">Gemini API</span>
-            </div>
-          </article>
-
-          <!-- المشروع الثاني: Movies App -->
-          <article
-            class="project-card surface rounded-2xl overflow-hidden border-glass flex flex-col justify-between reveal reveal-delay-1"
-          >
-            <div>
-              <!-- مكان صورة الموكب/الغلاف -->
-              <div class="w-full h-52 overflow-hidden relative border-b" style="border-color: var(--border); background: var(--surface-2);">
-                <img src="movie.png" alt="Movies App Mockup" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy" />
-              </div>
-              <div class="p-6">
-                <div class="flex items-start justify-between mb-3">
-                  <h3 class="font-display text-lg font-semibold">Movies App</h3>
-                  <a
-                    href="https://github.com/ElsaidAtif14/movie_app"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="GitHub"
-                    class="opacity-70 hover:opacity-100 transition"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      style="width: 18px; height: 18px"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="1.8"
-                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                      />
-                    </svg>
-                  </a>
-                </div>
-                <p class="text-xs font-mono mb-4" style="color: var(--text-faint)">
-                  Mar 2026 – Apr 2026
-                </p>
-                <p
-                  class="text-sm mb-4 leading-relaxed"
-                  style="color: var(--text-dim)"
-                >
-                  Clean Architecture layers, BLoC for state, GetIt for dependency
-                  injection.
-                </p>
-              </div>
-            </div>
-            <div class="px-6 pb-6 pt-0 flex flex-wrap gap-2">
-              <span class="pill">Flutter</span><span class="pill">BLoC</span
-              ><span class="pill">Dio</span><span class="pill">Clean Arch</span>
-            </div>
-          </article>
-
-          <!-- المشروع الثالث: Fruits Hub -->
-          <article
-            class="project-card surface rounded-2xl overflow-hidden border-glass flex flex-col justify-between reveal reveal-delay-2"
-          >
-            <div>
-              <!-- مكان صورة الموكب/الغلاف -->
-              <div class="w-full h-52 overflow-hidden relative border-b" style="border-color: var(--border); background: var(--surface-2);">
-                <img src="fruits.png" alt="Fruits Hub Mockup" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy" />
-              </div>
-              <div class="p-6">
-                <div class="flex items-start justify-between mb-3">
-                  <h3 class="font-display text-lg font-semibold">
-                    Fruits Hub — E-Commerce
-                  </h3>
-                  <a
-                    href="https://github.com/ElsaidAtif14/Frutes_App"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="GitHub"
-                    class="opacity-70 hover:opacity-100 transition"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      style="width: 18px; height: 18px"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="1.8"
-                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                      />
-                    </svg>
-                  </a>
-                </div>
-                <p class="text-xs font-mono mb-4" style="color: var(--text-faint)">
-                  Jan 2026 – Mar 2026
-                </p>
-                <p
-                  class="text-sm mb-4 leading-relaxed"
-                  style="color: var(--text-dim)"
-                >
-                  Full e-commerce flow with PayPal checkout and live inventory via
-                  Firestore.
-                </p>
-              </div>
-            </div>
-            <div class="px-6 pb-6 pt-0 flex flex-wrap gap-2">
-              <span class="pill">Flutter</span><span class="pill">BLoC</span
-              ><span class="pill">Firebase</span><span class="pill">PayPal</span>
-            </div>
-          </article>
-
-         <!-- المشروع الرابع: Hungry App -->
-          <article class="project-card surface rounded-2xl overflow-hidden border-glass flex flex-col justify-between reveal">
-            <div>
-              <!-- مكان صورة الموكب/الغلاف -->
-              <div class="w-full h-52 overflow-hidden relative border-b" style="border-color: var(--border); background: var(--surface-2);">
-                <img src="hungry.png" alt="Hungry App Mockup" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy" />
-              </div>
-              <div class="p-6">
-                <div class="flex items-start justify-between mb-3">
-                  <h3 class="font-display text-lg font-semibold">
-                    Hungry App — Food Ordering
-                  </h3>
-                  <a
-                    href="https://github.com/ElsaidAtif14/HungryFlutterApp"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="GitHub"
-                    class="opacity-70 hover:opacity-100 transition"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      style="width: 18px; height: 18px"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="1.8"
-                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                      />
-                    </svg>
-                  </a>
-                </div>
-                <p class="text-xs font-mono mb-4" style="color: var(--text-faint)">
-                  Recent
-                </p>
-                <p
-                  class="text-sm mb-4 leading-relaxed"
-                  style="color: var(--text-dim)"
-                >
-                  Food ordering application built with clean architecture concepts and real API integration using Dio.
-                </p>
-              </div>
-            </div>
-            <div class="px-6 pb-6 pt-0 flex flex-wrap gap-2">
-              <span class="pill">Flutter</span><span class="pill">Dio</span
-              ><span class="pill">Clean Architecture</span>
-            </div>
-          </article>
-
-          <!-- المشروع الخامس: FantaXI -->
-          <article
-            class="project-card surface rounded-2xl overflow-hidden border-glass flex flex-col justify-between reveal reveal-delay-1"
-          >
-            <div>
-              <div class="w-full h-52 overflow-hidden relative border-b" style="border-color: var(--border); background: var(--surface-2);">
-                <img src="FantaXI.png" alt="FantaXI Fantasy Premier League App" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy" />
-              </div>
-              <div class="p-6">
-                <div class="flex items-start justify-between mb-3">
-                  <h3 class="font-display text-lg font-semibold">
-                    FantaXI — Fantasy Football
-                  </h3>
-                  <a
-                    href="https://github.com/ElsaidAtif14/FantaXI"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="GitHub"
-                    class="opacity-70 hover:opacity-100 transition"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      style="width: 18px; height: 18px"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="1.8"
-                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                      />
-                    </svg>
-                  </a>
-                </div>
-                <p class="text-xs font-mono mb-4" style="color: var(--text-faint)">
-                  Oct 2026 – Nov 2026
-                </p>
-                <p
-                  class="text-sm mb-4 leading-relaxed"
-                  style="color: var(--text-dim)"
-                >
-                  Fantasy Premier League dashboard with live gameweeks, squad
-                  picks, league standings, season history, player stats, and match
-                  insights powered by the FPL API.
-                </p>
-              </div>
-            </div>
-            <div class="px-6 pb-6 pt-0 flex flex-wrap gap-2">
-              <span class="pill">Flutter</span><span class="pill">BLoC</span
-              ><span class="pill">Dio</span><span class="pill">Clean Architecture</span>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="px-5 md:px-8 py-24">
-      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-14">
-        <div class="reveal">
-          <p class="eyebrow mb-4">Get In Touch</p>
-          <h2
-            class="font-display text-3xl md:text-4xl font-bold mb-4 text-gradient"
-          >
-            Let's build something
-          </h2>
-          <p class="mb-8 max-w-md text-balance" style="color: var(--text-dim)">
-            Have an app idea or a role to fill? My inbox is open.
-          </p>
-
-          <form id="contactForm" class="flex flex-col gap-4" novalidate>
-            <div>
-              <label
-                for="name"
-                class="text-xs font-mono block mb-2"
-                style="color: var(--text-faint)"
-                >name</label
-              >
-              <input
-                id="name"
-                name="name"
-                type="text"
-                required
-                class="field"
-                placeholder="Your name"
-              />
-            </div>
-            <div>
-              <label
-                for="email"
-                class="text-xs font-mono block mb-2"
-                style="color: var(--text-faint)"
-                >email</label
-              >
-              <input
-                id="email"
-                name="email"
-                type="email"
-                required
-                class="field"
-                placeholder="you@email.com"
-              />
-            </div>
-            <div>
-              <label
-                for="message"
-                class="text-xs font-mono block mb-2"
-                style="color: var(--text-faint)"
-                >message</label
-              >
-              <textarea
-                id="message"
-                name="message"
-                rows="4"
-                required
-                class="field"
-                placeholder="Tell me about the project..."
-              ></textarea>
-            </div>
-            <button
-              type="submit"
-              class="btn-primary px-6 py-3 rounded-xl text-sm w-fit flex items-center gap-2"
-            >
-              Send message
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                style="width: 16px; height: 16px"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="1.8"
-                  d="M14 5l7 7m0 0l-7 7m7-7H3"
-                />
-              </svg>
-            </button>
-          </form>
-        </div>
-
-        <div class="flex flex-col gap-4 reveal reveal-delay-1">
-          <!-- Email -->
-          <a
-            href="mailto:elsaidatif9@gmail.com"
-            class="contact-link surface rounded-2xl p-5 flex items-center gap-4"
-          >
-            <span
-              class="w-12 h-12 rounded-xl grid place-items-center flex-shrink-0 shadow-sm"
-              style="background: rgba(var(--accent-rgb), 0.15)"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="var(--accent)"
-                style="width: 20px; height: 20px"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="1.8"
-                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                />
-              </svg>
-            </span>
-            <div>
-              <p class="text-xs font-mono" style="color: var(--text-faint)">
-                email
-              </p>
-              <p class="font-medium">elsaidatif9@gmail.com</p>
-            </div>
-          </a>
-
-          <!-- Phone / WhatsApp -->
-          <a
-            href="https://wa.me/201096245472"
-            target="_blank"
-            rel="noopener"
-            class="contact-link surface rounded-2xl p-5 flex items-center gap-4"
-          >
-            <span
-              class="w-12 h-12 rounded-xl grid place-items-center flex-shrink-0 shadow-sm"
-              style="background: rgba(94, 234, 212, 0.15)"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="var(--mint)"
-                viewBox="0 0 24 24"
-                style="width: 20px; height: 20px"
-              >
-                <path
-                  d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"
-                />
-              </svg>
-            </span>
-            <div>
-              <p class="text-xs font-mono" style="color: var(--text-faint)">
-                whatsapp / phone
-              </p>
-              <p class="font-medium">+20 1096245472</p>
-            </div>
-          </a>
-
-          <!-- LinkedIn -->
-          <a
-            href="https://www.linkedin.com/in/elsaid-atif-6875812a3/"
-            target="_blank"
-            rel="noopener"
-            class="contact-link surface rounded-2xl p-5 flex items-center gap-4"
-          >
-            <span
-              class="w-12 h-12 rounded-xl grid place-items-center flex-shrink-0 shadow-sm"
-              style="background: rgba(var(--accent-rgb), 0.15)"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="var(--accent)"
-                viewBox="0 0 24 24"
-                style="width: 20px; height: 20px"
-              >
-                <path
-                  d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47v6.27zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45z"
-                />
-              </svg>
-            </span>
-            <div>
-              <p class="text-xs font-mono" style="color: var(--text-faint)">
-                linkedin
-              </p>
-              <p class="font-medium">linkedin.com/in/elsaid-atif</p>
-            </div>
-          </a>
-
-          <!-- GitHub -->
-          <a
-            href="https://github.com/ElsaidAtif14"
-            target="_blank"
-            rel="noopener"
-            class="contact-link surface rounded-2xl p-5 flex items-center gap-4"
-          >
-            <span
-              class="w-12 h-12 rounded-xl grid place-items-center flex-shrink-0 shadow-sm"
-              style="background: rgba(var(--accent-2-rgb), 0.15)"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="var(--accent-2)"
-                viewBox="0 0 24 24"
-                style="width: 20px; height: 20px"
-              >
-                <path
-                  d="M12 .5C5.73.5.99 5.24.99 11.5c0 4.99 3.24 9.22 7.73 10.72.56.1.77-.24.77-.54 0-.27-.01-1.15-.01-2.09-3.14.68-3.8-1.34-3.8-1.34-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.51-.29-5.15-1.26-5.15-5.6 0-1.24.44-2.25 1.16-3.04-.12-.29-.5-1.45.11-3.02 0 0 .95-.3 3.12 1.16a10.8 10.8 0 015.68 0c2.16-1.46 3.11-1.16 3.11-1.16.62 1.57.23 2.73.11 3.02.72.79 1.16 1.8 1.16 3.04 0 4.35-2.65 5.31-5.17 5.59.4.35.76 1.04.76 2.1 0 1.51-.01 2.73-.01 3.11 0 .3.2.65.78.54A10.52 10.52 0 0023 11.5C23 5.24 18.27.5 12 .5z"
-                />
-              </svg>
-            </span>
-            <div>
-              <p class="text-xs font-mono" style="color: var(--text-faint)">
-                github
-              </p>
-              <p class="font-medium">github.com/ElsaidAtif14</p>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <footer
-      class="px-5 md:px-8 py-8 text-center border-t"
-      style="border-color: var(--border)"
-    >
-      <p class="text-xs font-mono" style="color: var(--text-faint)">
-        © <span id="year"></span> Elsaid Atif — Built with Flutter energy.
-      </p>
-    </footer>
-
-    <div id="toast" class="toast font-mono"></div>
-
-    <!-- JavaScript (Modularized Scripts) -->
-    <script src="js/navigation.js"></script>
-    <script src="js/animations.js"></script>
-    <script src="js/contact.js"></script>
-  </body>
+<script src="js/app.js"></script>
+</body>
 </html>
