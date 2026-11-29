@@ -62,16 +62,71 @@
     document.querySelectorAll('.bar i').forEach(function(b){ b.style.width = b.getAttribute('data-w') + '%'; });
   }, 2600);
 
-  /* tilt on project cards (pointer-fine only) */
+  /* scroll parallax on the hero (transform only, rAF-throttled) */
+  var hero = document.querySelector('.hero');
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking || reduced) return; ticking = true;
+    requestAnimationFrame(function(){
+      hero.style.setProperty('--sy', window.scrollY + 'px');
+      ticking = false;
+    });
+  }, {passive:true});
+
+  /* tilt on project cards (pointer-fine only) — stronger, visible */
   if (!reduced && window.matchMedia('(pointer: fine)').matches) {
     document.querySelectorAll('.pcard, .featured').forEach(function(card){
       card.addEventListener('mousemove', function(ev){
         var r = card.getBoundingClientRect();
         var x = (ev.clientX - r.left) / r.width - .5;
         var y = (ev.clientY - r.top) / r.height - .5;
-        card.style.transform = 'perspective(900px) rotateY(' + (x * 5) + 'deg) rotateX(' + (-y * 5) + 'deg)';
+        card.style.transform = 'perspective(900px) rotateY(' + (x * 10) + 'deg) rotateX(' + (-y * 10) + 'deg) translateY(-4px)';
       });
       card.addEventListener('mouseleave', function(){ card.style.transform = ''; });
+    });
+
+    /* mouse parallax + shine on every project image: the image itself
+       moves with the mouse (not just on hover) and a light spot follows it */
+    document.querySelectorAll('.imgwrap').forEach(function(wrap){
+      var img = wrap.querySelector('img'); if (!img) return;
+      wrap.addEventListener('mousemove', function(ev){
+        var r = wrap.getBoundingClientRect();
+        var px = (ev.clientX - r.left) / r.width;
+        var py = (ev.clientY - r.top) / r.height;
+        wrap.style.setProperty('--mx', (px * 100) + '%');
+        wrap.style.setProperty('--my', (py * 100) + '%');
+        var dx = (px - .5) * -18, dy = (py - .5) * -14;
+        img.style.transform = 'scale(1.14) translate(' + dx + 'px,' + dy + 'px)';
+      });
+      wrap.addEventListener('mouseleave', function(){ img.style.transform = ''; });
+    });
+
+    /* portrait: tilt the frame and shift the photo with the mouse */
+    var portrait = document.querySelector('.portrait-card');
+    if (portrait) {
+      var frame = portrait.querySelector('.frame');
+      var pimg = portrait.querySelector('img');
+      portrait.addEventListener('mousemove', function(ev){
+        var r = portrait.getBoundingClientRect();
+        var x = (ev.clientX - r.left) / r.width - .5;
+        var y = (ev.clientY - r.top) / r.height - .5;
+        frame.style.transform = 'rotate(2deg) perspective(800px) rotateY(' + (x * 8) + 'deg) rotateX(' + (-y * 8) + 'deg)';
+        if (pimg) pimg.style.transform = 'scale(1.08) translate(' + (x * -12) + 'px,' + (y * -10) + 'px)';
+      });
+      portrait.addEventListener('mouseleave', function(){
+        frame.style.transform = ''; if (pimg) pimg.style.transform = '';
+      });
+    }
+
+    /* magnetic buttons: drift slightly toward the mouse */
+    document.querySelectorAll('.btn, .abtn').forEach(function(btn){
+      btn.addEventListener('mousemove', function(ev){
+        var r = btn.getBoundingClientRect();
+        var x = (ev.clientX - r.left - r.width / 2) * .18;
+        var y = (ev.clientY - r.top - r.height / 2) * .3;
+        btn.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      });
+      btn.addEventListener('mouseleave', function(){ btn.style.transform = ''; });
     });
   }
 
