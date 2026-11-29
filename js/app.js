@@ -161,6 +161,41 @@
     });
   });
 
+  /* Journey — timeline stagger: each item reveals 0.12s after the previous one */
+  document.querySelectorAll('.tl .tl-item').forEach(function(el, i){
+    el.style.setProperty('--d', (i * .12) + 's');
+  });
+
+  /* Journey — scroll-linked line fill + traveling glow dot + active item.
+     The accent line grows as you scroll through the timeline (not just on/off),
+     the glow dot rides the fill frontier, and the item nearest the viewport
+     center pulses. One rAF-throttled pass, same pattern as the image drift. */
+  var tl = document.querySelector('.tl');
+  var tlItems = tl ? Array.prototype.slice.call(tl.querySelectorAll('.tl-item')) : [];
+  var tlQueued = false;
+  function updateTl(){
+    tlQueued = false;
+    if (!tl || reduced) return;
+    var vh = window.innerHeight;
+    var r = tl.getBoundingClientRect();
+    var p = (vh * .6 - r.top) / r.height;
+    p = Math.max(0, Math.min(1, p));
+    tl.style.setProperty('--fill', p.toFixed(3));
+    if (p > 0) {
+      var best = null, bestDist = 1e9;
+      tlItems.forEach(function(it){
+        var ir = it.getBoundingClientRect();
+        var d = Math.abs((ir.top + ir.height / 2) - vh * .45);
+        if (d < bestDist) { bestDist = d; best = it; }
+      });
+      tlItems.forEach(function(it){ it.classList.toggle('active', it === best); });
+    }
+  }
+  function queueTl(){ if (!tlQueued) { tlQueued = true; requestAnimationFrame(updateTl); } }
+  window.addEventListener('scroll', queueTl, {passive:true});
+  window.addEventListener('resize', queueTl);
+  queueTl();
+
   /* counters */
   function runCount(el){
     var to = parseInt(el.getAttribute('data-to'), 10);
