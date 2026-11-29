@@ -18,6 +18,7 @@
      --mint: #5EEAD4;
      --shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
      --radius: 16px;
+     --radius-lg: 24px;
 
      /* Gradient Backgrounds */
      --bg-gradient: radial-gradient(circle at 15% 20%, rgba(108, 140, 255, 0.08) 0%, transparent 40%),

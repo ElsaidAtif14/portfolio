@@ -8,6 +8,11 @@
      const iconMoon = document.getElementById('iconMoon');
      const iconSun = document.getElementById('iconSun');
 
+    const savedTheme = localStorage.getItem('portfolio-theme');
+    if (savedTheme === 'dark' || savedTheme === 'light') {
+         root.setAttribute('data-theme', savedTheme);
+    }
+
      function syncIcons() {
           const isDark = root.getAttribute('data-theme') === 'dark';
           iconMoon.classList.toggle('hidden', !isDark);
@@ -18,6 +23,7 @@
      toggle.addEventListener('click', function () {
           const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
           root.setAttribute('data-theme', next);
+          localStorage.setItem('portfolio-theme', next);
           syncIcons();
      });
 
