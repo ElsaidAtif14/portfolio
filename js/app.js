@@ -2,6 +2,85 @@
 (function(){
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Phase 4 — Lenis smooth scroll (CDN, guarded; vanilla fallback if absent) */
+  var lenis = null;
+  if (!reduced && typeof Lenis !== 'undefined') {
+    try {
+      lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+      var lenisRaf = function(t){ lenis.raf(t); requestAnimationFrame(lenisRaf); };
+      requestAnimationFrame(lenisRaf);
+      /* nav anchor jumps go through Lenis too */
+      document.querySelectorAll('a[href^="#"]').forEach(function(a){
+        a.addEventListener('click', function(ev){
+          var id = a.getAttribute('href');
+          if (id.length > 1) {
+            var target = document.querySelector(id);
+            if (target) { ev.preventDefault(); lenis.scrollTo(target, {offset: -70}); }
+          }
+        });
+      });
+    } catch (e) { lenis = null; }
+  }
+
+  /* Phase 4 — hero intro with GSAP (guarded; if GSAP is absent everything stays visible).
+     Only text elements are animated here — stats and portrait keep their .rv reveal. */
+  if (!reduced && typeof gsap !== 'undefined') {
+    try {
+      var h1 = document.querySelector('.hero h1');
+      if (h1) {
+        /* split each h1 line into chars inside overflow-hidden masks */
+        var lines = [];
+        Array.prototype.slice.call(h1.childNodes).forEach(function(node){
+          if (node.nodeType === 3) { lines.push(node.textContent); }
+          else if (node.nodeType === 1 && node.tagName === 'BR') { lines.push('\n'); }
+          else if (node.nodeType === 1) { lines.push(node); }
+        });
+        h1.innerHTML = '';
+        lines.forEach(function(line){
+          if (line === '\n') { h1.appendChild(document.createElement('br')); return; }
+          var text = (typeof line === 'string') ? line : line.textContent;
+          var grad = (typeof line !== 'string');
+          for (var i = 0; i < text.length; i++) {
+            var mask = document.createElement('span'); mask.className = 'hc';
+            var ch = document.createElement('span'); ch.className = 'hci'; ch.textContent = text[i];
+            if (grad) ch.style.color = 'var(--accent)';
+            mask.appendChild(ch); h1.appendChild(mask);
+          }
+        });
+        var badge = document.querySelector('.hero .badge');
+        if (badge) badge.classList.add('gsap-intro');
+        gsap.from('.hero h1 .hci', {yPercent: 115, duration: .8, ease: 'power4.out', stagger: .03, delay: .1});
+        gsap.from(['.hero .badge', '.hero .role', '.hero .type-line', '.hero .term', '.hero .lead', '.hero .cta-row'],
+          {y: 24, opacity: 0, duration: .7, ease: 'power3.out', stagger: .08, delay: .45});
+        /* safety: never leave hero text hidden if anything stalls */
+        setTimeout(function(){
+          gsap.set('.hero h1 .hci, .hero .badge, .hero .role, .hero .type-line, .hero .term, .hero .lead, .hero .cta-row', {clearProps: 'all', opacity: 1});
+          if (badge) badge.classList.remove('gsap-intro');
+        }, 2500);
+      }
+    } catch (e) { /* intro is decoration — the hero stays fully visible without it */ }
+  }
+
+  /* Phase 4 — cursor dot + ring (desktop only; native cursor stays visible) */
+  if (!reduced && window.matchMedia('(pointer: fine)').matches) {
+    var cDot = document.getElementById('cursorDot'), cRing = document.getElementById('cursorRing');
+    var cx = -100, cy = -100, rx = -100, ry = -100;
+    document.addEventListener('mousemove', function(ev){
+      cx = ev.clientX; cy = ev.clientY;
+      cDot.style.left = cx + 'px'; cDot.style.top = cy + 'px';
+    });
+    (function ringTick(){
+      rx += (cx - rx) * .16; ry += (cy - ry) * .16;
+      cRing.style.left = rx + 'px'; cRing.style.top = ry + 'px';
+      requestAnimationFrame(ringTick);
+    })();
+    document.addEventListener('mouseover', function(ev){
+      if (ev.target && ev.target.closest) {
+        cRing.classList.toggle('big', !!ev.target.closest('a, button, .pcard, .featured, .skill-card'));
+      }
+    });
+  }
+
   /* scroll progress */
   var prog = document.getElementById('progress');
   window.addEventListener('scroll', function(){
@@ -268,7 +347,11 @@
       cards.forEach(function(c){
         var show = f === 'all' || c.getAttribute('data-tags').split(' ').indexOf(f) !== -1;
         c.classList.toggle('hidden-card', !show);
-        if (show) visible++;
+        if (show) {
+          visible++;
+          /* Phase 4: re-pop visible cards on every filter change */
+          c.classList.remove('card-pop'); void c.offsetWidth; c.classList.add('card-pop');
+        }
       });
       noRes.style.display = visible ? 'none' : 'block';
     });
