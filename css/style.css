@@ -114,7 +114,17 @@ section{padding:72px 0 8px}
 
 /* SKILLS */
 .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.skill-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.skill-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;will-change:transform}
+.skill-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--accent)}
+.skill-card:hover h3 .ic{animation:icpop .5s ease}
+@keyframes icpop{0%{transform:scale(1)}40%{transform:scale(1.25) rotate(-8deg)}100%{transform:scale(1)}}
+/* skill icons: pop in when the card reveals, wiggle on hover */
+.bar-row .lab .sk{display:inline-flex;align-items:center;gap:8px}
+.sk-ic{width:20px;height:20px;flex:none;object-fit:contain;transform:scale(.5);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.4),opacity .35s ease}
+.sk-ic.em{font-size:18px;line-height:1}
+.skill-card.in .sk-ic{transform:scale(1);opacity:1}
+.skill-card.in .bar-row:nth-of-type(2) .sk-ic{transition-delay:.15s}
+.skill-card:hover .sk-ic{transform:scale(1.18) rotate(-6deg)}
 .skill-card.new{border-color:var(--amber);background:linear-gradient(180deg,var(--amber-soft),var(--surface) 55%)}
 .skill-card h3{font-size:16.5px;display:flex;align-items:center;gap:9px}
 .skill-card h3 .ic{width:36px;height:36px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
@@ -124,10 +134,13 @@ section{padding:72px 0 8px}
 .bar-row .lab{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--ink2)}
 .bar-row .lab output{font-family:"JetBrains Mono",monospace;color:var(--muted)}
 .bar-row .bar{height:7px;background:var(--chip);border-radius:99px;margin-top:5px;overflow:hidden}
-.bar-row .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.bar-row .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width 1.1s cubic-bezier(.2,.7,.2,1);position:relative;overflow:hidden}
+.bar-row .bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-100%);animation:shimmer 2.2s ease-in-out infinite}
+@keyframes shimmer{60%,100%{transform:translateX(100%)}}
 .skill-card.new .bar-row .bar i{background:var(--amber)}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.chips span{background:var(--chip);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.chips span{background:var(--chip);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:700;color:var(--ink2);transition:transform .18s ease,background .18s ease,color .18s ease;cursor:default}
+.chips span:hover{transform:translateY(-3px) scale(1.07);background:var(--accent-soft);color:var(--accent)}
 
 /* PROJECTS */
 .filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}

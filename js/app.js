@@ -76,6 +76,17 @@
       card.addEventListener('mouseleave', function(){ card.style.transform = ''; });
     });
 
+    /* tilt on skill cards too — smaller angle so the bars stay readable */
+    document.querySelectorAll('.skill-card').forEach(function(card){
+      card.addEventListener('mousemove', function(ev){
+        var r = card.getBoundingClientRect();
+        var x = (ev.clientX - r.left) / r.width - .5;
+        var y = (ev.clientY - r.top) / r.height - .5;
+        card.style.transform = 'perspective(800px) rotateY(' + (x * 6) + 'deg) rotateX(' + (-y * 6) + 'deg) translateY(-6px)';
+      });
+      card.addEventListener('mouseleave', function(){ card.style.transform = ''; });
+    });
+
     /* mouse parallax + shine on every project image: the image itself
        moves with the mouse (not just on hover) and a light spot follows it */
     document.querySelectorAll('.imgwrap').forEach(function(wrap){
