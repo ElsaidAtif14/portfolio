@@ -10,6 +10,7 @@
   --shadow:0 10px 30px rgba(0,0,0,.35);
   --shadow-lg:0 24px 60px rgba(0,0,0,.5);
   --radius:18px;
+  --ease-out:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -39,10 +40,15 @@ section{padding:72px 0 8px}
 .sec-head h2{font-size:clamp(26px,4vw,38px);font-weight:800;margin-top:6px}
 .sec-head p{color:var(--muted);max-width:640px;margin:8px 0 0}
 
-/* reveal animation (transform/opacity only) — stronger, visible on scroll */
-.rv{opacity:0;transform:translateY(38px) scale(.97);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+/* Phase 2 scroll system: one observer adds .in; all motion lives in CSS.
+   Stagger via --d (set in JS per grid position, or .d1/.d2/.d3). */
+.rv{opacity:0;transform:translateY(38px) scale(.97);transition:opacity .7s ease,transform .7s var(--ease-out);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
-.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+.rv.d1{--d:.1s}.rv.d2{--d:.2s}.rv.d3{--d:.3s}
+/* word-split section headings: words rise from a mask when .sec-head gets .in */
+.sec-head h2 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.sec-head h2 .wi{display:inline-block;transform:translateY(115%);transition:transform .7s var(--ease-out);transition-delay:calc(var(--d,0s) + var(--i,0)*.07s);will-change:transform}
+.sec-head.in h2 .wi{transform:none}
 /* (hero scroll-parallax removed: it pushed the hero grid down over the marquee) */
 
 /* HERO */
@@ -76,7 +82,8 @@ section{padding:72px 0 8px}
 .stat>span{font-size:12.5px;color:var(--muted);font-weight:700}
 .portrait-card{position:relative;will-change:transform}
 .portrait-card .frame{border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-lg);transform:rotate(2deg);transition:transform .3s ease-out;will-change:transform}
-.portrait-card img{width:100%;height:480px;object-fit:cover;object-position:top;transition:transform .35s ease-out;will-change:transform}
+.portrait-card img{width:100%;height:480px;object-fit:cover;object-position:top;transition:transform .35s ease-out;will-change:transform;transform:translate(var(--tx,0px),var(--ty,0px)) scale(var(--sc,1))}
+.portrait-card:hover img{--sc:1.06}
 .float-chip{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);padding:10px 14px;font-size:13px;font-weight:800;display:flex;gap:8px;align-items:center;animation:floaty 5s ease-in-out infinite}
 .float-chip.fc1{top:26px;left:-16px}
 .float-chip.fc2{bottom:34px;right:-10px;animation-delay:1.4s}
@@ -103,10 +110,13 @@ section{padding:72px 0 8px}
 .about-copy p{margin:0;color:var(--ink2)}
 .about-copy p+p{margin-top:10px}
 
-/* TIMELINE */
+/* TIMELINE — Phase 2: line draws down as the section enters, dots pop */
 .tl{position:relative;margin-left:10px;padding-left:34px;border-left:2px solid var(--line)}
+.tl::after{content:"";position:absolute;left:-2px;top:0;width:2px;height:100%;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform 1.4s var(--ease-out) .1s}
+.tl.in::after{transform:scaleY(1)}
 .tl-item{position:relative;padding:0 0 30px}
-.tl-item::before{content:"";position:absolute;left:-43px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.tl-item::before{content:"";position:absolute;left:-43px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);transform:scale(0);transition:transform .45s cubic-bezier(.2,.9,.3,1.4);transition-delay:calc(var(--d,0s) + .15s)}
+.tl-item.in::before{transform:scale(1)}
 .tl-item .when{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--accent);font-weight:600}
 .tl-item h3{font-size:18px;margin:4px 0 4px}
 .tl-item p{color:var(--muted);margin:0;max-width:640px;font-size:15px}
@@ -149,8 +159,8 @@ section{padding:72px 0 8px}
 .fbtn.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .featured{display:grid;grid-template-columns:1.15fr .85fr;background:var(--surface);border:1px solid var(--accent);border-radius:24px;overflow:hidden;box-shadow:var(--shadow-lg);margin-bottom:20px;will-change:transform}
 .featured .imgwrap{overflow:hidden;position:relative}
-.featured img{width:100%;height:100%;min-height:280px;object-fit:cover;transition:transform .35s ease-out;will-change:transform}
-.featured:hover img{transform:scale(1.09)}
+.featured img{width:100%;height:100%;min-height:280px;object-fit:cover;transition:transform .35s ease-out;will-change:transform;transform:translate(var(--tx,0px),calc(var(--ty,0px) + var(--py,0px))) scale(var(--sc,1.08))}
+.featured:hover img{--sc:1.14}
 /* mouse shine + parallax on project images (position set from JS via --mx/--my) */
 .imgwrap{position:relative}
 .imgwrap::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s ease;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 65%)}
@@ -164,8 +174,8 @@ section{padding:72px 0 8px}
 .pcard{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);will-change:transform;transition:box-shadow .2s ease}
 .pcard:hover{box-shadow:var(--shadow-lg)}
 .pcard .imgwrap{overflow:hidden;aspect-ratio:5/3}
-.pcard img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease-out;will-change:transform}
-.pcard:hover img{transform:scale(1.11)}
+.pcard img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease-out;will-change:transform;transform:translate(var(--tx,0px),calc(var(--ty,0px) + var(--py,0px))) scale(var(--sc,1.08))}
+.pcard:hover img{--sc:1.14}
 .pcard .body{padding:22px}
 .pcard h3{font-size:20px;margin:6px 0 6px}
 .pcard p{color:var(--ink2);margin:0;font-size:15px}

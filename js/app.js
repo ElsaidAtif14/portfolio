@@ -14,6 +14,42 @@
   var mq = document.getElementById('mqTrack');
   mq.innerHTML += mq.innerHTML;
 
+  /* Phase 2 — project image scroll drift, inside each image's own wrapper only.
+     One rAF-throttled pass; writes only the --py var (CSS owns the transform). */
+  var projImgs = Array.prototype.slice.call(document.querySelectorAll('.pcard img, .featured img'));
+  var driftQueued = false;
+  function applyDrift(){
+    driftQueued = false;
+    if (reduced) return;
+    var vh = window.innerHeight;
+    projImgs.forEach(function(img){
+      var r = img.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      var center = r.top + r.height / 2;
+      var p = (vh / 2 - center) / vh; /* -0.5..0.5 */
+      img.style.setProperty('--py', (Math.max(-.5, Math.min(.5, p)) * -16) + 'px');
+    });
+  }
+  function queueDrift(){ if (!driftQueued) { driftQueued = true; requestAnimationFrame(applyDrift); } }
+  window.addEventListener('scroll', queueDrift, {passive:true});
+  window.addEventListener('resize', queueDrift);
+  queueDrift();
+
+  /* Phase 2 — marquee speed follows scroll velocity, then eases back to 30s */
+  var lastY = window.scrollY, lastT = Date.now(), mqTimer = null;
+  window.addEventListener('scroll', function(){
+    if (reduced) return;
+    var now = Date.now(), dy = Math.abs(window.scrollY - lastY), dt = now - lastT;
+    lastY = window.scrollY; lastT = now;
+    if (dt > 0) {
+      var v = dy / dt * 1000; /* px per second */
+      var dur = Math.max(12, Math.min(30, 30 - v / 120));
+      mq.style.animationDuration = dur + 's';
+    }
+    clearTimeout(mqTimer);
+    mqTimer = setTimeout(function(){ mq.style.animationDuration = '30s'; }, 400);
+  }, {passive:true});
+
   /* typewriter */
   var phrases = ['BLoC · Clean Architecture · Firebase','Gemini AI chat, shipped end to end','CI/CD with GitHub Actions & Fastlane','10+ apps built with Flutter & Dart'];
   var tEl = document.getElementById('typeText');
@@ -29,6 +65,23 @@
     })();
   }
 
+  /* Phase 2 — word-split section headings (JS splits, CSS animates) */
+  document.querySelectorAll('.sec-head h2').forEach(function(h){
+    var words = h.textContent.trim().split(/\s+/);
+    h.innerHTML = words.map(function(w, i){
+      return '<span class="w"><span class="wi" style="--i:' + i + '">' + w + '</span></span>';
+    }).join(' ');
+  });
+
+  /* Phase 2 — stagger via --d for grid children that have no .d1/.d2/.d3 */
+  document.querySelectorAll('.skill-grid, .proj-grid, .svc-grid, .facts').forEach(function(grid){
+    Array.prototype.slice.call(grid.children).forEach(function(el, i){
+      if (el.classList.contains('rv') && !el.classList.contains('d1') && !el.classList.contains('d2') && !el.classList.contains('d3')) {
+        el.style.setProperty('--d', ((i % 3) * .09) + 's');
+      }
+    });
+  });
+
   /* counters */
   function runCount(el){
     var to = parseInt(el.getAttribute('data-to'), 10);
@@ -43,7 +96,8 @@
     requestAnimationFrame(step);
   }
 
-  /* reveal + bars + counters */
+  /* Phase 2 — ONE scroll observer: JS decides *when*, CSS decides *how*.
+     One-shot: unobserve after firing, so reveals never replay or flicker. */
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){
       if (!e.isIntersecting) return;
@@ -53,13 +107,13 @@
       e.target.querySelectorAll('.bar-row .bar i').forEach(function(b){ if (b.getAttribute('data-w')) b.style.width = b.getAttribute('data-w') + '%'; });
       io.unobserve(e.target);
     });
-  }, {threshold: .05, rootMargin: '0px 0px 12% 0px'});
+  }, {threshold: .15, rootMargin: '0px 0px -10% 0px'});
   document.querySelectorAll('.rv, .stat').forEach(function(el){ io.observe(el); });
   document.querySelectorAll('.skill-card').forEach(function(el){ io.observe(el); });
-  /* Safety net: nothing stays hidden if observation is missed (e.g. full-page capture) */
+  /* Safety net: nothing stays hidden if observation is missed (e.g. full-page capture).
+     Bars are NOT filled here — they fill only when their card scrolls into view. */
   setTimeout(function(){
     document.querySelectorAll('.rv:not(.in)').forEach(function(el){ el.classList.add('in'); });
-    document.querySelectorAll('.bar-row .bar i').forEach(function(b){ if (b.getAttribute('data-w')) b.style.width = b.getAttribute('data-w') + '%'; });
   }, 2600);
 
   /* (hero scroll-parallax removed: it pushed the hero grid down over the marquee strip) */
@@ -88,7 +142,8 @@
     });
 
     /* mouse parallax + shine on every project image: the image itself
-       moves with the mouse (not just on hover) and a light spot follows it */
+       moves with the mouse (not just on hover) and a light spot follows it.
+       JS writes only CSS vars; CSS owns the transform (one owner per property). */
     document.querySelectorAll('.imgwrap').forEach(function(wrap){
       var img = wrap.querySelector('img'); if (!img) return;
       wrap.addEventListener('mousemove', function(ev){
@@ -97,13 +152,13 @@
         var py = (ev.clientY - r.top) / r.height;
         wrap.style.setProperty('--mx', (px * 100) + '%');
         wrap.style.setProperty('--my', (py * 100) + '%');
-        var dx = (px - .5) * -18, dy = (py - .5) * -14;
-        img.style.transform = 'scale(1.14) translate(' + dx + 'px,' + dy + 'px)';
+        img.style.setProperty('--tx', ((px - .5) * -18) + 'px');
+        img.style.setProperty('--ty', ((py - .5) * -14) + 'px');
       });
-      wrap.addEventListener('mouseleave', function(){ img.style.transform = ''; });
+      wrap.addEventListener('mouseleave', function(){ img.style.removeProperty('--tx'); img.style.removeProperty('--ty'); });
     });
 
-    /* portrait: tilt the frame and shift the photo with the mouse */
+    /* portrait: tilt the frame and shift the photo with the mouse (vars, not transform) */
     var portrait = document.querySelector('.portrait-card');
     if (portrait) {
       var frame = portrait.querySelector('.frame');
@@ -113,10 +168,10 @@
         var x = (ev.clientX - r.left) / r.width - .5;
         var y = (ev.clientY - r.top) / r.height - .5;
         frame.style.transform = 'rotate(2deg) perspective(800px) rotateY(' + (x * 8) + 'deg) rotateX(' + (-y * 8) + 'deg)';
-        if (pimg) pimg.style.transform = 'scale(1.08) translate(' + (x * -12) + 'px,' + (y * -10) + 'px)';
+        if (pimg) { pimg.style.setProperty('--tx', (x * -12) + 'px'); pimg.style.setProperty('--ty', (y * -10) + 'px'); }
       });
       portrait.addEventListener('mouseleave', function(){
-        frame.style.transform = ''; if (pimg) pimg.style.transform = '';
+        frame.style.transform = ''; if (pimg) { pimg.style.removeProperty('--tx'); pimg.style.removeProperty('--ty'); }
       });
     }
 
