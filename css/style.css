@@ -43,9 +43,7 @@ section{padding:72px 0 8px}
 .rv{opacity:0;transform:translateY(38px) scale(.97);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 .rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
-/* scroll-linked hero parallax (set from JS, transform only) */
-.hero{--sy:0px}
-.hero-grid{transform:translateY(calc(var(--sy) * .12));will-change:transform}
+/* (hero scroll-parallax removed: it pushed the hero grid down over the marquee) */
 
 /* HERO */
 .hero{padding:56px 0 30px;position:relative}

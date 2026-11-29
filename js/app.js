@@ -62,16 +62,7 @@
     document.querySelectorAll('.bar i').forEach(function(b){ b.style.width = b.getAttribute('data-w') + '%'; });
   }, 2600);
 
-  /* scroll parallax on the hero (transform only, rAF-throttled) */
-  var hero = document.querySelector('.hero');
-  var ticking = false;
-  window.addEventListener('scroll', function(){
-    if (ticking || reduced) return; ticking = true;
-    requestAnimationFrame(function(){
-      hero.style.setProperty('--sy', window.scrollY + 'px');
-      ticking = false;
-    });
-  }, {passive:true});
+  /* (hero scroll-parallax removed: it pushed the hero grid down over the marquee strip) */
 
   /* tilt on project cards (pointer-fine only) — stronger, visible */
   if (!reduced && window.matchMedia('(pointer: fine)').matches) {
