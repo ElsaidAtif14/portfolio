@@ -116,75 +116,145 @@
     document.querySelectorAll('.rv:not(.in)').forEach(function(el){ el.classList.add('in'); });
   }, 2600);
 
-  /* (hero scroll-parallax removed: it pushed the hero grid down over the marquee strip) */
-
-  /* tilt on project cards (pointer-fine only) — stronger, visible */
+  /* Phase 3 — ONE mouse system (desktop only, pointer: fine).
+     One document mousemove listener + one lerped rAF loop drives everything:
+     card tilt, image parallax + shine, portrait tilt, magnetic buttons.
+     Values are smoothed (lerp 0.14) so motion feels weighted, not jumpy.
+     Elements are cached once; rects are cached and cleared on scroll/resize. */
   if (!reduced && window.matchMedia('(pointer: fine)').matches) {
-    document.querySelectorAll('.pcard, .featured').forEach(function(card){
-      card.addEventListener('mousemove', function(ev){
-        var r = card.getBoundingClientRect();
-        var x = (ev.clientX - r.left) / r.width - .5;
-        var y = (ev.clientY - r.top) / r.height - .5;
-        card.style.transform = 'perspective(900px) rotateY(' + (x * 10) + 'deg) rotateX(' + (-y * 10) + 'deg) translateY(-4px)';
-      });
-      card.addEventListener('mouseleave', function(){ card.style.transform = ''; });
+    var pointer = {x: -9999, y: -9999};
+    var LERP = 0.14;
+    function lerp(cur, target){ return cur + (target - cur) * LERP; }
+    function nearZero(v){ return Math.abs(v) < 0.05; }
+    function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+
+    var rectCache = new WeakMap();
+    function rectOf(el){
+      var r = rectCache.get(el);
+      if (!r) { r = el.getBoundingClientRect(); rectCache.set(el, r); }
+      return r;
+    }
+    function clearRects(){ rectCache = new WeakMap(); }
+    window.addEventListener('scroll', clearRects, {passive:true});
+    window.addEventListener('resize', clearRects);
+
+    function inside(r, x, y){ return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; }
+
+    /* tilt cards: project 8°, skill 6° (bars stay readable) */
+    var tilts = [];
+    document.querySelectorAll('.pcard, .featured').forEach(function(el){
+      tilts.push({el: el, max: 8, lift: -4, rx: 0, ry: 0, lz: 0});
+    });
+    document.querySelectorAll('.skill-card').forEach(function(el){
+      tilts.push({el: el, max: 6, lift: -6, rx: 0, ry: 0, lz: 0});
     });
 
-    /* tilt on skill cards too — smaller angle so the bars stay readable */
-    document.querySelectorAll('.skill-card').forEach(function(card){
-      card.addEventListener('mousemove', function(ev){
-        var r = card.getBoundingClientRect();
-        var x = (ev.clientX - r.left) / r.width - .5;
-        var y = (ev.clientY - r.top) / r.height - .5;
-        card.style.transform = 'perspective(800px) rotateY(' + (x * 6) + 'deg) rotateX(' + (-y * 6) + 'deg) translateY(-6px)';
-      });
-      card.addEventListener('mouseleave', function(){ card.style.transform = ''; });
-    });
-
-    /* mouse parallax + shine on every project image: the image itself
-       moves with the mouse (not just on hover) and a light spot follows it.
-       JS writes only CSS vars; CSS owns the transform (one owner per property). */
+    /* image parallax + shine */
+    var imgPar = [];
     document.querySelectorAll('.imgwrap').forEach(function(wrap){
       var img = wrap.querySelector('img'); if (!img) return;
-      wrap.addEventListener('mousemove', function(ev){
-        var r = wrap.getBoundingClientRect();
-        var px = (ev.clientX - r.left) / r.width;
-        var py = (ev.clientY - r.top) / r.height;
-        wrap.style.setProperty('--mx', (px * 100) + '%');
-        wrap.style.setProperty('--my', (py * 100) + '%');
-        img.style.setProperty('--tx', ((px - .5) * -18) + 'px');
-        img.style.setProperty('--ty', ((py - .5) * -14) + 'px');
-      });
-      wrap.addEventListener('mouseleave', function(){ img.style.removeProperty('--tx'); img.style.removeProperty('--ty'); });
+      imgPar.push({wrap: wrap, img: img, tx: 0, ty: 0});
     });
 
-    /* portrait: tilt the frame and shift the photo with the mouse (vars, not transform) */
+    /* magnetic buttons: hero CTAs, View details, floating WhatsApp */
+    var magnets = [];
+    document.querySelectorAll('.btn, .abtn, .wa-float').forEach(function(el){
+      magnets.push({el: el, x: 0, y: 0});
+    });
+
+    /* portrait */
     var portrait = document.querySelector('.portrait-card');
-    if (portrait) {
-      var frame = portrait.querySelector('.frame');
-      var pimg = portrait.querySelector('img');
-      portrait.addEventListener('mousemove', function(ev){
-        var r = portrait.getBoundingClientRect();
-        var x = (ev.clientX - r.left) / r.width - .5;
-        var y = (ev.clientY - r.top) / r.height - .5;
-        frame.style.transform = 'rotate(2deg) perspective(800px) rotateY(' + (x * 8) + 'deg) rotateX(' + (-y * 8) + 'deg)';
-        if (pimg) { pimg.style.setProperty('--tx', (x * -12) + 'px'); pimg.style.setProperty('--ty', (y * -10) + 'px'); }
-      });
-      portrait.addEventListener('mouseleave', function(){
-        frame.style.transform = ''; if (pimg) { pimg.style.removeProperty('--tx'); pimg.style.removeProperty('--ty'); }
-      });
-    }
+    var pFrame = portrait ? portrait.querySelector('.frame') : null;
+    var pImg = portrait ? portrait.querySelector('img') : null;
+    var pState = {rx: 0, ry: 0, tx: 0, ty: 0};
 
-    /* magnetic buttons: drift slightly toward the mouse */
-    document.querySelectorAll('.btn, .abtn').forEach(function(btn){
-      btn.addEventListener('mousemove', function(ev){
-        var r = btn.getBoundingClientRect();
-        var x = (ev.clientX - r.left - r.width / 2) * .18;
-        var y = (ev.clientY - r.top - r.height / 2) * .3;
-        btn.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-      });
-      btn.addEventListener('mouseleave', function(){ btn.style.transform = ''; });
+    var mouseRunning = false;
+    document.addEventListener('mousemove', function(ev){
+      pointer.x = ev.clientX; pointer.y = ev.clientY;
+      if (!mouseRunning) { mouseRunning = true; requestAnimationFrame(mouseTick); }
     });
+    document.addEventListener('mouseleave', function(){ pointer.x = -9999; pointer.y = -9999; });
+
+    function mouseTick(){
+      var busy = false;
+
+      tilts.forEach(function(t){
+        var r = rectOf(t.el);
+        var tRx = 0, tRy = 0, tLz = 0;
+        if (inside(r, pointer.x, pointer.y)) {
+          var x = (pointer.x - r.left) / r.width - .5;
+          var y = (pointer.y - r.top) / r.height - .5;
+          tRy = x * t.max; tRx = -y * t.max; tLz = t.lift;
+        }
+        t.rx = lerp(t.rx, tRx); t.ry = lerp(t.ry, tRy); t.lz = lerp(t.lz, tLz);
+        if (!nearZero(t.rx) || !nearZero(t.ry) || !nearZero(t.lz)) {
+          busy = true;
+          t.el.style.transform = 'perspective(900px) rotateY(' + t.ry.toFixed(2) + 'deg) rotateX(' + t.rx.toFixed(2) + 'deg) translateY(' + t.lz.toFixed(1) + 'px)';
+        } else if (t.el.style.transform) { t.el.style.transform = ''; }
+      });
+
+      imgPar.forEach(function(p){
+        var r = rectOf(p.wrap);
+        var tTx = 0, tTy = 0;
+        if (inside(r, pointer.x, pointer.y)) {
+          var px = (pointer.x - r.left) / r.width;
+          var py = (pointer.y - r.top) / r.height;
+          p.wrap.style.setProperty('--mx', (px * 100) + '%');
+          p.wrap.style.setProperty('--my', (py * 100) + '%');
+          tTx = (px - .5) * -18; tTy = (py - .5) * -14;
+        }
+        p.tx = lerp(p.tx, tTx); p.ty = lerp(p.ty, tTy);
+        if (!nearZero(p.tx) || !nearZero(p.ty)) {
+          busy = true;
+          p.img.style.setProperty('--tx', p.tx.toFixed(1) + 'px');
+          p.img.style.setProperty('--ty', p.ty.toFixed(1) + 'px');
+        } else {
+          p.img.style.removeProperty('--tx'); p.img.style.removeProperty('--ty');
+        }
+      });
+
+      if (portrait && pFrame) {
+        var r = rectOf(portrait);
+        var tRx = 0, tRy = 0, tTx = 0, tTy = 0;
+        if (inside(r, pointer.x, pointer.y)) {
+          var x = (pointer.x - r.left) / r.width - .5;
+          var y = (pointer.y - r.top) / r.height - .5;
+          tRy = x * 8; tRx = -y * 8; tTx = x * -12; tTy = y * -10;
+        }
+        pState.rx = lerp(pState.rx, tRx); pState.ry = lerp(pState.ry, tRy);
+        pState.tx = lerp(pState.tx, tTx); pState.ty = lerp(pState.ty, tTy);
+        if (!nearZero(pState.rx) || !nearZero(pState.ry) || !nearZero(pState.tx) || !nearZero(pState.ty)) {
+          busy = true;
+          pFrame.style.transform = 'rotate(2deg) perspective(800px) rotateY(' + pState.ry.toFixed(2) + 'deg) rotateX(' + pState.rx.toFixed(2) + 'deg)';
+          if (pImg) {
+            pImg.style.setProperty('--tx', pState.tx.toFixed(1) + 'px');
+            pImg.style.setProperty('--ty', pState.ty.toFixed(1) + 'px');
+          }
+        } else {
+          pFrame.style.transform = '';
+          if (pImg) { pImg.style.removeProperty('--tx'); pImg.style.removeProperty('--ty'); }
+        }
+      }
+
+      magnets.forEach(function(m){
+        var r = rectOf(m.el);
+        var tX = 0, tY = 0;
+        /* magnetic only when the pointer is near the button (within 90px) */
+        if (pointer.x >= r.left - 90 && pointer.x <= r.right + 90 && pointer.y >= r.top - 90 && pointer.y <= r.bottom + 90) {
+          var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+          tX = clamp((pointer.x - cx) * .3, -8, 8);
+          tY = clamp((pointer.y - cy) * .3, -8, 8);
+        }
+        m.x = lerp(m.x, tX); m.y = lerp(m.y, tY);
+        if (!nearZero(m.x) || !nearZero(m.y)) {
+          busy = true;
+          m.el.style.transform = 'translate(' + m.x.toFixed(1) + 'px,' + m.y.toFixed(1) + 'px)';
+        } else if (m.el.style.transform) { m.el.style.transform = ''; }
+      });
+
+      if (busy) { requestAnimationFrame(mouseTick); }
+      else { mouseRunning = false; }
+    }
   }
 
   /* filters */
