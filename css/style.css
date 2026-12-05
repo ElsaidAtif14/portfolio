@@ -45,6 +45,24 @@ nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 86%
 .nav-in a.nl{color:var(--ink2);text-decoration:none;font-weight:700;font-size:14px;padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
 .nav-in a.nl:hover{background:var(--chip);color:var(--ink)}
 .nav-cta{background:var(--accent)!important;color:var(--accent-ink)!important}
+/* desktop: links sit in one row next to the brand */
+.nav-links{display:flex;align-items:center;gap:8px}
+/* hamburger: hidden on desktop, shown on mobile */
+.menu-btn{display:none;width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;align-items:center;justify-content:center;padding:0}
+@media (max-width:760px){
+  /* mobile nav: ONE row only — brand + Hire me + burger. Links live in a dropdown. */
+  .nav-in{flex-wrap:nowrap;padding:8px 14px}
+  .nav-in .who{font-size:14px;white-space:nowrap}
+  .menu-btn{display:inline-flex}
+  .nav-links{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:4px;background:color-mix(in srgb, var(--bg) 96%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px 14px 14px}
+  nav.open .nav-links{display:flex}
+  .nav-links a.nl{justify-content:flex-start;width:100%}
+  .nav-in a.nl.nav-cta{padding:10px 14px;white-space:nowrap}
+}
+@media (max-width:420px){
+  .nav-in .who span{display:none}
+  .nav-in .who{font-size:14px}
+}
 
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 section{padding:72px 0 8px}
@@ -128,9 +146,10 @@ section{padding:72px 0 8px}
 .about-copy p+p{margin-top:10px}
 
 /* TIMELINE — Phase 2: line draws down as the section enters, dots pop */
-.tl{position:relative;margin-left:10px;padding-left:34px;border-left:2px solid var(--line)}
-/* Journey: the accent line fills with scroll (JS writes --fill 0→1); 1 is the no-JS fallback */
-.tl::after{content:"";position:absolute;left:-2px;top:0;width:2px;height:100%;background:var(--accent);transform:scaleY(var(--fill,1));transform-origin:top}
+/* No base track line: the part you haven't scrolled to stays invisible.
+   Only the accent fill line grows (JS writes --fill 0→1). */
+.tl{position:relative;margin-left:10px;padding-left:34px}
+.tl::after{content:"";position:absolute;left:-2px;top:0;width:2px;height:100%;background:var(--accent);transform:scaleY(var(--fill,0));transform-origin:top}
 .tl-glow{position:absolute;left:-9px;top:calc(var(--fill,0)*100%);width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px rgba(56,182,246,.22),0 0 18px rgba(56,182,246,.55);transform:translateY(-50%);opacity:0;transition:opacity .4s ease;z-index:1}
 .tl.in .tl-glow{opacity:1}
 .tl-item{position:relative;padding:0 0 30px}
@@ -138,8 +157,10 @@ section{padding:72px 0 8px}
 .tl-item.rv.in{transform:none}
 .tl-item h3{transition:transform .3s ease}
 .tl-item:hover h3{transform:translateX(4px)}
-.tl-item::before{content:"";position:absolute;left:-43px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);transform:scale(0);transition:transform .45s cubic-bezier(.2,.9,.3,1.4);transition-delay:calc(var(--d,0s) + .15s)}
+.tl-item::before{content:"";position:absolute;left:-43px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);transform:scale(0);transition:transform .45s cubic-bezier(.2,.9,.3,1.4),background-color .3s ease,border-color .3s ease,box-shadow .3s ease;transition-delay:calc(var(--d,0s) + .15s)}
 .tl-item.in::before{transform:scale(1)}
+/* When the fill line reaches a dot, the dot fills solid (JS adds .done). */
+.tl-item.done::before{transform:scale(1);background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px rgba(56,182,246,.18)}
 /* the item nearest the viewport center pulses while you scroll the timeline */
 .tl-item.active::before{animation:dotPulse 1.6s ease-out infinite}
 @keyframes dotPulse{0%{box-shadow:0 0 0 0 rgba(56,182,246,.35)}70%{box-shadow:0 0 0 10px rgba(56,182,246,0)}100%{box-shadow:0 0 0 0 rgba(56,182,246,0)}}
@@ -264,6 +285,8 @@ dialog::backdrop{background:rgba(4,10,20,.62);backdrop-filter:blur(4px);animatio
   .rv{opacity:1;transform:none}
   .tl-item.rv{transform:none}
   .tl-glow{display:none}
+  .tl::after{transform:scaleY(1)}
+  .tl-item::before{transform:scale(1);background:var(--accent)}
   .mq-track{animation:none;flex-wrap:wrap;width:auto}
   #cursorDot,#cursorRing{display:none!important}
 }

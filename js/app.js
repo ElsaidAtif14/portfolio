@@ -89,6 +89,31 @@
     prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
   }, {passive:true});
 
+  /* Mobile nav — hamburger dropdown (≤760px). Desktop links stay visible. */
+  var nav = document.getElementById('topNav');
+  var menuBtn = document.getElementById('menuBtn');
+  function closeMenu(){
+    if (!nav || !menuBtn) return;
+    nav.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-label', 'Open menu');
+    menuBtn.textContent = '☰';
+  }
+  if (nav && menuBtn) {
+    menuBtn.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menuBtn.textContent = open ? '✕' : '☰';
+    });
+    document.querySelectorAll('#navLinks a, .nav-in a.nav-cta').forEach(function(a){
+      a.addEventListener('click', closeMenu);
+    });
+    window.addEventListener('resize', function(){
+      if (window.innerWidth > 760) closeMenu();
+    });
+  }
+
   /* marquee: duplicate for seamless loop */
   var mq = document.getElementById('mqTrack');
   mq.innerHTML += mq.innerHTML;
@@ -175,12 +200,22 @@
   var tlQueued = false;
   function updateTl(){
     tlQueued = false;
-    if (!tl || reduced) return;
+    if (!tl) return;
+    if (reduced) { tl.style.setProperty('--fill', '1'); tlItems.forEach(function(it){ it.classList.add('done'); }); return; }
     var vh = window.innerHeight;
     var r = tl.getBoundingClientRect();
-    var p = (vh * .6 - r.top) / r.height;
-    p = Math.max(0, Math.min(1, p));
+    /* frontier: the point (60% down the viewport) the fill line has reached,
+       measured in px from the top of the timeline */
+    var frontier = vh * .6 - r.top;
+    var p = Math.max(0, Math.min(1, frontier / r.height));
     tl.style.setProperty('--fill', p.toFixed(3));
+    /* a dot fills solid the moment the frontier passes its centre;
+       scrolling back up un-fills it again */
+    tlItems.forEach(function(it){
+      var ir = it.getBoundingClientRect();
+      var dotCenter = (ir.top - r.top) + 5 + 8; /* ::before top:5px, 16px tall */
+      it.classList.toggle('done', frontier >= dotCenter);
+    });
     if (p > 0) {
       var best = null, bestDist = 1e9;
       tlItems.forEach(function(it){
@@ -189,6 +224,8 @@
         if (d < bestDist) { bestDist = d; best = it; }
       });
       tlItems.forEach(function(it){ it.classList.toggle('active', it === best); });
+    } else {
+      tlItems.forEach(function(it){ it.classList.remove('active'); });
     }
   }
   function queueTl(){ if (!tlQueued) { tlQueued = true; requestAnimationFrame(updateTl); } }
@@ -227,7 +264,12 @@
   /* Safety net: nothing stays hidden if observation is missed (e.g. full-page capture).
      Bars are NOT filled here — they fill only when their card scrolls into view. */
   setTimeout(function(){
-    document.querySelectorAll('.rv:not(.in)').forEach(function(el){ el.classList.add('in'); });
+    document.querySelectorAll('.rv:not(.in)').forEach(function(el){
+      /* never force the timeline in early — its dots/lines only appear
+         when you actually scroll to them (see updateTl) */
+      if (el.classList.contains('tl-item') || el.classList.contains('tl')) return;
+      el.classList.add('in');
+    });
   }, 2600);
 
   /* Phase 3 — ONE mouse system (desktop only, pointer: fine).

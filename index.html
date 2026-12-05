@@ -18,14 +18,17 @@
 <div id="cursorRing" aria-hidden="true"></div>
 <div id="progress"></div>
 
-<nav>
+<nav id="topNav">
   <div class="nav-in">
     <div class="who"><img class="nav-logo" src="favicon.svg" alt="EA logo" width="28" height="28">Elsaid Atif <span>· Flutter</span></div>
-    <a class="nl" href="#about">About</a>
-    <a class="nl" href="#journey">Journey</a>
-    <a class="nl" href="#skills">Skills</a>
-    <a class="nl" href="#projects">Projects</a>
+    <div class="nav-links" id="navLinks">
+      <a class="nl" href="#about">About</a>
+      <a class="nl" href="#journey">Journey</a>
+      <a class="nl" href="#skills">Skills</a>
+      <a class="nl" href="#projects">Projects</a>
+    </div>
     <a class="nl nav-cta" href="#contact">Hire me</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
   </div>
 </nav>
 
